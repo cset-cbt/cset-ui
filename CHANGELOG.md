@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here (Keep a Changelog format).
 
+## [0.6.0] - 2026-12-25
+
+### Added
+- Icons: `megaphone`, `box`, `inbox`, `qr`, `edit`, `trash`, `download`, `printer`, `copy`.
+
 ## [0.5.1] - 2026-12-25
 
 ### Fixed
