@@ -6,12 +6,24 @@
     variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
     size?: 'sm' | 'md' | 'lg';
     href?: string;
+    /** Disables the button, shows a spinner and marks it busy until the action finishes. */
+    loading?: boolean;
     class?: string;
     children?: Snippet;
   } & Omit<HTMLButtonAttributes, 'class'> &
     Omit<HTMLAnchorAttributes, 'class' | 'type'>;
 
-  let { variant = 'primary', size = 'md', href, class: className = '', children, ...rest }: Props = $props();
+  let {
+    variant = 'primary',
+    size = 'md',
+    href,
+    loading = false,
+    type = 'button',
+    disabled = false,
+    class: className = '',
+    children,
+    ...rest
+  }: Props = $props();
 
   const variants = {
     primary: 'bg-accent-solid text-on-accent-solid border-transparent shadow-card hover:brightness-110',
@@ -29,8 +41,30 @@
   );
 </script>
 
+{#snippet spinner()}
+  {#if loading}
+    <svg
+      class="size-[1em] shrink-0 motion-safe:animate-spin"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.25"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <path d="M12 3a9 9 0 1 0 9 9" />
+    </svg>
+  {/if}
+{/snippet}
+
 {#if href}
-  <a {href} class="{classes} no-underline" {...rest}>{@render children?.()}</a>
+  <a
+    {href}
+    class="{classes} no-underline {loading ? 'pointer-events-none opacity-50' : ''}"
+    aria-busy={loading || undefined}
+    aria-disabled={loading || disabled || undefined}
+    {...rest}
+  >{@render spinner()}{@render children?.()}</a>
 {:else}
-  <button class={classes} {...rest}>{@render children?.()}</button>
+  <button {type} class={classes} disabled={disabled || loading} aria-busy={loading || undefined} {...rest}>{@render spinner()}{@render children?.()}</button>
 {/if}

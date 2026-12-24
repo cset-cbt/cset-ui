@@ -10,6 +10,10 @@ type $$ComponentProps = {
     items?: RadioItem[];
     name?: string;
     label?: string;
+    /** Validation message. Announced with the group and shown in danger colour. */
+    error?: string;
+    /** Help text, announced with the group. Replaced by `error` when both are set. */
+    hint?: string;
     onValueChange?: (value: string) => void;
     class?: string;
 };

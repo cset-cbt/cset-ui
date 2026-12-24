@@ -2,17 +2,18 @@
   import { Popover } from 'bits-ui';
   import Icon from '../icon/icon.svelte';
   import { isoDate, monthCells } from './month-grid';
+  import { uiLocale, uiText } from '../../i18n';
 
   let {
     value = $bindable(''),
     label = '',
     name = '',
-    placeholder = 'Chọn ngày...',
+    placeholder,
     disabled = false,
     locale = 'vi-VN',
-    todayLabel = 'Hôm nay',
-    previousLabel = 'Tháng trước',
-    nextLabel = 'Tháng sau',
+    todayLabel,
+    previousLabel,
+    nextLabel,
     onValueChange
   }: {
     value?: string;
@@ -30,6 +31,8 @@
   let open = $state(false);
   const uid = $props.id();
   const labelId = `date-picker-label-${uid}`;
+  const text = $derived(uiText($uiLocale));
+  const placeholderText = $derived(placeholder ?? text.chooseDate);
   // Follows the selected value until the member pages to another month.
   let view = $derived.by(() => {
     const date = value ? new Date(`${value}T00:00:00`) : new Date();
@@ -63,17 +66,17 @@
       class="select-trigger w-full"
       {disabled}
       aria-labelledby={label ? labelId : undefined}
-      aria-label={label ? undefined : placeholder}
+      aria-label={label ? undefined : placeholderText}
     >
-      <span class={display ? '' : 'text-ink-muted'}>{display || placeholder}</span>
+      <span class={display ? '' : 'text-ink-muted'}>{display || placeholderText}</span>
       <Icon name="calendar" class="text-ink-muted" />
     </Popover.Trigger>
     <Popover.Portal>
       <Popover.Content sideOffset={4} align="start" class="float-layer z-[60] w-72 p-3 outline-none">
         <div class="mb-2 flex items-center justify-between">
-          <button type="button" class="grid size-8 cursor-pointer place-items-center rounded-lg hover:bg-surface-muted" onclick={() => shift(-1)} aria-label={previousLabel}><Icon name="chevron-left" /></button>
+          <button type="button" class="grid size-8 cursor-pointer place-items-center rounded-lg hover:bg-surface-muted" onclick={() => shift(-1)} aria-label={previousLabel ?? text.previousMonth}><Icon name="chevron-left" /></button>
           <span class="text-sm font-semibold capitalize">{title}</span>
-          <button type="button" class="grid size-8 cursor-pointer place-items-center rounded-lg hover:bg-surface-muted" onclick={() => shift(1)} aria-label={nextLabel}><Icon name="chevron-right" /></button>
+          <button type="button" class="grid size-8 cursor-pointer place-items-center rounded-lg hover:bg-surface-muted" onclick={() => shift(1)} aria-label={nextLabel ?? text.nextMonth}><Icon name="chevron-right" /></button>
         </div>
         <div class="grid grid-cols-7 gap-0.5 text-center text-[0.8125rem]">
           {#each weekdays as weekday, index (index)}<span class="py-1 text-[0.6875rem] font-medium text-ink-muted">{weekday}</span>{/each}
@@ -94,7 +97,7 @@
             {/if}
           {/each}
         </div>
-        <button type="button" class="mt-2 cursor-pointer text-[0.8125rem] font-medium text-accent hover:underline" onclick={() => pick(isoDate(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()))}>{todayLabel}</button>
+        <button type="button" class="mt-2 cursor-pointer text-[0.8125rem] font-medium text-accent hover:underline" onclick={() => pick(isoDate(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()))}>{todayLabel ?? text.today}</button>
       </Popover.Content>
     </Popover.Portal>
   </Popover.Root>

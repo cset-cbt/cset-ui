@@ -2,6 +2,7 @@ import type { Snippet } from 'svelte';
 type $$ComponentProps = {
     striped?: boolean;
     hoverable?: boolean;
+    stack?: boolean;
     class?: string;
     children?: Snippet;
 };

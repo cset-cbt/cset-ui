@@ -1,16 +1,19 @@
 <script lang="ts">
   import { toasts } from './toast-store';
   import Toast from './toast.svelte';
+  import { uiLocale, uiText } from '../../i18n';
 
   let {
     position = 'bottom-right',
-    label = 'Thông báo',
-    closeLabel = 'Đóng thông báo'
+    label,
+    closeLabel
   }: {
     position?: 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left' | 'top-center' | 'bottom-center';
     label?: string;
     closeLabel?: string;
   } = $props();
+
+  const text = $derived(uiText($uiLocale));
 
   const positions = {
     'top-left': 'top-0 left-0',
@@ -22,8 +25,8 @@
   };
 </script>
 
-<div class="pointer-events-none fixed z-[80] flex w-full max-w-sm flex-col gap-2 p-4 {positions[position]}" role="region" aria-label={label}>
+<div class="pointer-events-none fixed z-[80] flex w-full max-w-sm flex-col gap-2 p-4 {positions[position]}" role="region" aria-label={label ?? text.notifications}>
   {#each $toasts as item (item.id)}
-    <div class="pointer-events-auto"><Toast toast={item} {closeLabel} /></div>
+    <div class="pointer-events-auto"><Toast toast={item} closeLabel={closeLabel ?? text.closeNotification} /></div>
   {/each}
 </div>

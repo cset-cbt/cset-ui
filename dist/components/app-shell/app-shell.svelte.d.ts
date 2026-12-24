@@ -10,12 +10,14 @@ type $$ComponentProps = {
         avatarUrl?: string | null;
         href?: string;
     };
+    /** `close` names the drawer's close button; it defaults to the library locale. */
     labels: {
         search: string;
         menu: string;
         logout: string;
         empty: string;
         skip: string;
+        close?: string;
     };
     logoutAction?: string;
     /** Called by the command palette so the app can use its router. */

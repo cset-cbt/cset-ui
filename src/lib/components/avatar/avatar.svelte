@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { uiLocale, uiText } from '../../i18n';
+
   type Status = 'online' | 'busy' | 'away' | 'offline';
 
   let {
@@ -13,7 +15,7 @@
     name?: string;
     size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
     status?: Status;
-    /** Screen-reader text per status. Defaults are English. */
+    /** Screen-reader text per status. Defaults follow the library locale. */
     statusLabels?: Partial<Record<Status, string>>;
     class?: string;
   } = $props();
@@ -29,13 +31,26 @@
 
   const sizes = { xs: 'size-6 text-[0.625rem]', sm: 'size-8 text-xs', md: 'size-10 text-[0.8125rem]', lg: 'size-12 text-sm', xl: 'size-16 text-lg' };
   const statusColors = { online: 'bg-success', busy: 'bg-danger', away: 'bg-warning', offline: 'bg-ink-muted' };
-  const statusNames: Record<Status, string> = { online: 'Online', busy: 'Busy', away: 'Away', offline: 'Offline' };
+  const text = $derived(uiText($uiLocale));
+  const statusNames = $derived<Record<Status, string>>({
+    online: text.online,
+    busy: text.busy,
+    away: text.away,
+    offline: text.offline
+  });
 </script>
 
 <div class="relative inline-flex shrink-0 select-none {className}">
   <div class="grid place-items-center overflow-hidden rounded-[30%] bg-accent/12 font-semibold text-accent {sizes[size]}">
     {#if src && failedSrc !== src}
-      <img {src} alt={name} class="size-full object-cover" onerror={() => (failedSrc = src ?? null)} />
+      <img
+        {src}
+        alt={name}
+        loading="lazy"
+        decoding="async"
+        class="size-full object-cover"
+        onerror={() => (failedSrc = src ?? null)}
+      />
     {:else}
       <span>{initials}</span>
     {/if}

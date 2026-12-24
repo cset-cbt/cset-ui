@@ -7,11 +7,12 @@
 
 <script lang="ts">
   import Icon from '../icon/icon.svelte';
+  import { uiLocale, uiText } from '../../i18n';
 
-  let { items = [], label = 'Breadcrumb', class: className = '' }: { items?: BreadcrumbItem[]; label?: string; class?: string } = $props();
+  let { items = [], label, class: className = '' }: { items?: BreadcrumbItem[]; label?: string; class?: string } = $props();
 </script>
 
-<nav aria-label={label} class="text-[0.8125rem] text-ink-muted {className}">
+<nav aria-label={label ?? uiText($uiLocale).breadcrumb} class="text-[0.8125rem] text-ink-muted {className}">
   <ol class="flex flex-wrap items-center gap-1">
     {#each items as item, index (item.label)}
       {@const last = index === items.length - 1}

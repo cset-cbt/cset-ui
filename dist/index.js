@@ -46,3 +46,6 @@ export { default as AppShell } from './components/app-shell/app-shell.svelte';
 export { default as TopNav } from './components/top-nav/top-nav.svelte';
 export { isActive, activeHref } from './components/app-shell/nav-types';
 export { readTheme, applyTheme, switchTheme } from './theme';
+export { setUiLocale } from './i18n';
+export { foldText } from './fold-text';
+export { motionMs } from './motion';

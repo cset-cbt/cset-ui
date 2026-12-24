@@ -92,16 +92,18 @@
 </header>
 
 <style>
-  .top-nav-line {
-    position: absolute;
-    bottom: -1px;
-    left: 0;
-    height: 0.125rem;
-    border-radius: 999px;
-    background: var(--ui-accent);
-    box-shadow: 0 0 0.875rem var(--ui-accent);
-    transition:
-      transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
-      width 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  @layer components {
+    .top-nav-line {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      height: 0.125rem;
+      border-radius: 999px;
+      background: var(--ui-accent);
+      box-shadow: 0 0 0.875rem var(--ui-accent);
+      transition:
+        transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        width 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
   }
 </style>

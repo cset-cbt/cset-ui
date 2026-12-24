@@ -28,10 +28,17 @@
 {/if}
 
 <style>
-  .skeleton {
-    background: linear-gradient(100deg, var(--ui-surface-muted) 40%, var(--ui-border) 50%, var(--ui-surface-muted) 60%);
-    background-size: 200% 100%;
-    animation: skeleton-sweep 1.4s ease-in-out infinite;
+  @layer components {
+    .skeleton {
+      background: linear-gradient(100deg, var(--ui-surface-muted) 40%, var(--ui-border) 50%, var(--ui-surface-muted) 60%);
+      background-size: 200% 100%;
+      animation: skeleton-sweep 1.4s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .skeleton {
+        animation: none;
+      }
+    }
   }
   @keyframes skeleton-sweep {
     from {
@@ -39,11 +46,6 @@
     }
     to {
       background-position: -100% 0;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .skeleton {
-      animation: none;
     }
   }
 </style>

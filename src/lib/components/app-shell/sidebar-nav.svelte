@@ -49,27 +49,29 @@
 </nav>
 
 <style>
-  .nav-marker {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    border-radius: 0.5rem;
-    background: color-mix(in srgb, var(--ui-accent) 10%, transparent);
-    transition:
-      transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
-      height 200ms ease;
-    pointer-events: none;
-  }
-  .nav-marker::before {
-    content: '';
-    position: absolute;
-    left: -0.75rem;
-    top: 0.5rem;
-    bottom: 0.5rem;
-    width: 0.1875rem;
-    border-radius: 0 999px 999px 0;
-    background: var(--ui-accent);
-    box-shadow: 0 0 0.75rem var(--ui-accent);
+  @layer components {
+    .nav-marker {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      border-radius: 0.5rem;
+      background: color-mix(in srgb, var(--ui-accent) 10%, transparent);
+      transition:
+        transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+        height 200ms ease;
+      pointer-events: none;
+    }
+    .nav-marker::before {
+      content: '';
+      position: absolute;
+      left: -0.75rem;
+      top: 0.5rem;
+      bottom: 0.5rem;
+      width: 0.1875rem;
+      border-radius: 0 999px 999px 0;
+      background: var(--ui-accent);
+      box-shadow: 0 0 0.75rem var(--ui-accent);
+    }
   }
 </style>

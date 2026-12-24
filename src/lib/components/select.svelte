@@ -10,16 +10,19 @@
 <script lang="ts">
   import { Select } from 'bits-ui';
   import Icon from './icon/icon.svelte';
+  import { uiLocale, uiText } from '../i18n';
 
   let {
     label = '',
     items = [],
     value = $bindable(''),
-    placeholder = 'Chọn...',
+    placeholder,
     name,
     disabled = false,
     required = false,
     size = 'field',
+    error,
+    hint,
     onValueChange,
     class: className = ''
   }: {
@@ -31,13 +34,21 @@
     disabled?: boolean;
     required?: boolean;
     size?: 'sm' | 'md' | 'field';
+    /** Validation message. Announced with the trigger and shown in danger colour. */
+    error?: string;
+    /** Help text, announced with the trigger. Replaced by `error` when both are set. */
+    hint?: string;
     onValueChange?: (value: string) => void;
     class?: string;
   } = $props();
 
+  const text = $derived(uiText($uiLocale));
+  const placeholderText = $derived(placeholder ?? text.choose);
   const selected = $derived(items.find((item) => item.value === value));
   const uid = $props.id();
   const labelId = `select-label-${uid}`;
+  const messageId = `select-message-${uid}`;
+  const message = $derived(error || hint);
 </script>
 
 <div class="field relative w-full {className}">
@@ -57,14 +68,16 @@
     <Select.Trigger
       class="select-trigger w-full {size === 'sm' ? 'select-trigger--sm' : ''}"
       aria-labelledby={label ? labelId : undefined}
-      aria-label={label ? undefined : placeholder}
+      aria-label={label ? undefined : placeholderText}
       aria-required={required || undefined}
+      aria-invalid={error ? true : undefined}
+      aria-describedby={message ? messageId : undefined}
     >
       <span class="flex min-w-0 items-center gap-2">
         {#if selected?.color}
           <span class="size-2 shrink-0 rounded-full" style="background-color: {selected.color}"></span>
         {/if}
-        <span class="truncate {selected ? '' : 'text-ink-muted'}">{selected?.label ?? placeholder}</span>
+        <span class="truncate {selected ? '' : 'text-ink-muted'}">{selected?.label ?? placeholderText}</span>
       </span>
       <Icon name="chevron-down" class="text-ink-muted" />
     </Select.Trigger>
@@ -92,4 +105,7 @@
       </Select.Content>
     </Select.Portal>
   </Select.Root>
+  {#if message}
+    <p id={messageId} class="text-xs {error ? 'text-danger' : 'text-ink-muted'}">{message}</p>
+  {/if}
 </div>

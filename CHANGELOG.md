@@ -2,6 +2,37 @@
 
 All notable changes to this project are documented here (Keep a Changelog format).
 
+## [0.7.0] - 2026-12-25
+
+### Added
+- `Button` `loading`: disables the button, shows a spinner and sets `aria-busy`. Use it for any action that takes time, so a second tap cannot repeat it.
+- `ConfirmDialog` form mode: `action`, `fields` and `enhance` POST a form from the confirm button. The button shows its spinner, the dialog stays open on failure and closes on success. Without `action`, `onConfirm` works as before.
+- `Dialog` `dismissible` (default `true`). `false` ignores outside clicks and Escape; the close button still closes.
+- `Select`, `RadioGroup` and `Checkbox` accept `error` and `hint`, linked to the control with `aria-describedby`; `error` also sets `aria-invalid`.
+- `Table` `stack`: on screens narrower than 40rem each row becomes a labelled card. Give each cell `data-label`.
+- `setUiLocale(locale)` and type `UiLocale`: sets the language of the default labels (`'vi'` by default, or `'en'`).
+- `foldText(value)`: lowercase, tone marks removed, `đ` as `d`, for accent-insensitive search.
+- `motionMs(ms)` is exported. It returns `0` under reduced motion.
+
+### Changed
+- `Button` defaults to `type="button"`. A `Button` without a `type` no longer submits the form around it; submit with `type="submit"`.
+- `Dialog` pins its header and footer and scrolls only the body, so a save error and the save button stay visible on phones.
+- `FormMessage` with `variant="error"` scrolls itself into view when it appears.
+- `InputField` `multiline` renders four rows by default; the `rows` prop overrides it.
+- `Checkbox` `className` is applied to its wrapper, which also holds the message, instead of the label.
+- `Avatar` loads its image lazily (`loading="lazy"`, `decoding="async"`).
+- The default labels of `Dialog`, `Sheet`, `ConfirmDialog`, `CommandPalette`, `Pagination`, `DatePicker`, `Select`, `ThemeToggle`, `Toast`, `Toaster`, `Breadcrumb`, `Slider` and `Avatar` status names follow `setUiLocale`. They were Vietnamese, and `Slider` and `Avatar` were English before.
+- `AppShell` `labels` accepts an optional `close` for its drawer's close button.
+
+### Fixed
+- Component classes sit in Tailwind's `components` layer, so utilities on the same element (`rounded-none`, `bg-bg`, `shadow-float`, `border-danger/...`) override them. Before, the library's unlayered rules won.
+- `dark:` variants follow the `data-theme` switch, not the OS setting. The package defines the variant, so apps no longer need the `@custom-variant` line.
+- `SearchInput` Enter does not submit a surrounding form unless the field has a `name`.
+- `CommandPalette` search ignores tone marks and `đ`, so "dang" finds "Đặng".
+- `CommandPalette` keeps the highlighted command in view while the arrow keys move through the list.
+- Inputs and textareas are 16px on touch screens, so iOS does not zoom when a field is focused.
+- `Dialog` `closeLabel` and the other default labels no longer show Vietnamese in English screens.
+
 ## [0.6.1] - 2026-12-25
 
 ### Fixed

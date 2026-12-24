@@ -14,6 +14,10 @@ type $$ComponentProps = {
     disabled?: boolean;
     required?: boolean;
     size?: 'sm' | 'md' | 'field';
+    /** Validation message. Announced with the trigger and shown in danger colour. */
+    error?: string;
+    /** Help text, announced with the trigger. Replaced by `error` when both are set. */
+    hint?: string;
     onValueChange?: (value: string) => void;
     class?: string;
 };

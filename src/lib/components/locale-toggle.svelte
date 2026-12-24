@@ -24,42 +24,44 @@
 </div>
 
 <style>
-  .locale {
-    position: relative;
-    display: inline-grid;
-    grid-template-columns: 1fr 1fr;
-    height: var(--control-sm);
-    padding: 0.1875rem;
-    border: 1px solid var(--ui-border);
-    border-radius: 0.5rem;
-    background: var(--ui-surface);
-    user-select: none;
-  }
-  .locale__thumb {
-    position: absolute;
-    top: 0.1875rem;
-    bottom: 0.1875rem;
-    left: 0.1875rem;
-    width: calc(50% - 0.1875rem);
-    border-radius: 0.3125rem;
-    background: var(--ui-surface-muted);
-    transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .locale__thumb.is-en {
-    transform: translateX(100%);
-  }
-  .locale__option {
-    position: relative;
-    min-width: 1.875rem;
-    border: 0;
-    background: transparent;
-    color: var(--ui-ink-muted);
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .locale__option[aria-pressed='true'] {
-    color: var(--ui-ink);
+  @layer components {
+    .locale {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      height: var(--control-sm);
+      padding: 0.1875rem;
+      border: 1px solid var(--ui-border);
+      border-radius: 0.5rem;
+      background: var(--ui-surface);
+      user-select: none;
+    }
+    .locale__thumb {
+      position: absolute;
+      top: 0.1875rem;
+      bottom: 0.1875rem;
+      left: 0.1875rem;
+      width: calc(50% - 0.1875rem);
+      border-radius: 0.3125rem;
+      background: var(--ui-surface-muted);
+      transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .locale__thumb.is-en {
+      transform: translateX(100%);
+    }
+    .locale__option {
+      position: relative;
+      min-width: 1.875rem;
+      border: 0;
+      background: transparent;
+      color: var(--ui-ink-muted);
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .locale__option[aria-pressed='true'] {
+      color: var(--ui-ink);
+    }
   }
 </style>

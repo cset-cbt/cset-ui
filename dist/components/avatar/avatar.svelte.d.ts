@@ -4,7 +4,7 @@ type $$ComponentProps = {
     name?: string;
     size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
     status?: Status;
-    /** Screen-reader text per status. Defaults are English. */
+    /** Screen-reader text per status. Defaults follow the library locale. */
     statusLabels?: Partial<Record<Status, string>>;
     class?: string;
 };

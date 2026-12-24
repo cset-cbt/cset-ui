@@ -48,28 +48,30 @@
 </span>
 
 <style>
-  .badge {
-    border-radius: 0.375rem;
-    color: var(--tone);
-    border-color: color-mix(in srgb, var(--tone) 28%, transparent);
-    background: color-mix(in srgb, var(--tone) 10%, transparent);
-  }
-  .badge--pill {
-    border-radius: 999px;
-  }
-  .badge--outline {
-    background: transparent;
-  }
-  .badge--schematic {
-    border-radius: 0;
-    border-style: dashed;
-    background: transparent;
-    font-family: var(--font-mono);
-    letter-spacing: 0.04em;
-  }
-  .badge--solid {
-    color: var(--ui-surface);
-    background: var(--tone);
-    border-color: transparent;
+  @layer components {
+    .badge {
+      border-radius: 0.375rem;
+      color: var(--tone);
+      border-color: color-mix(in srgb, var(--tone) 28%, transparent);
+      background: color-mix(in srgb, var(--tone) 10%, transparent);
+    }
+    .badge--pill {
+      border-radius: 999px;
+    }
+    .badge--outline {
+      background: transparent;
+    }
+    .badge--schematic {
+      border-radius: 0;
+      border-style: dashed;
+      background: transparent;
+      font-family: var(--font-mono);
+      letter-spacing: 0.04em;
+    }
+    .badge--solid {
+      color: var(--ui-surface);
+      background: var(--tone);
+      border-color: transparent;
+    }
   }
 </style>

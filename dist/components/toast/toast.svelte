@@ -5,8 +5,11 @@
   import Icon from '../icon/icon.svelte';
   import type { IconName } from '../icon/icons';
   import { motionMs } from '../../motion';
+  import { uiLocale, uiText } from '../../i18n';
 
-  let { toast, closeLabel = 'Đóng thông báo' }: { toast: ToastItem; closeLabel?: string } = $props();
+  let { toast, closeLabel }: { toast: ToastItem; closeLabel?: string } = $props();
+
+  const text = $derived(uiText($uiLocale));
 
   const looks: Record<ToastType, { icon: IconName; tone: string }> = {
     success: { icon: 'check', tone: 'text-success' },
@@ -39,7 +42,7 @@
       </button>
     {/if}
   </div>
-  <button type="button" class="cursor-pointer text-ink-muted hover:text-ink" onclick={() => dismissToast(toast.id)} aria-label={closeLabel}>
+  <button type="button" class="cursor-pointer text-ink-muted hover:text-ink" onclick={() => dismissToast(toast.id)} aria-label={closeLabel ?? text.closeNotification}>
     <Icon name="close" size={0.875} />
   </button>
   {#if toast.duration}
@@ -48,13 +51,15 @@
 </div>
 
 <style>
-  .toast-timer {
-    position: absolute;
-    inset: auto 0 0 0;
-    height: 0.125rem;
-    background: var(--ui-accent);
-    transform-origin: left;
-    animation: toast-countdown linear forwards;
+  @layer components {
+    .toast-timer {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 0.125rem;
+      background: var(--ui-accent);
+      transform-origin: left;
+      animation: toast-countdown linear forwards;
+    }
   }
   @keyframes toast-countdown {
     to {

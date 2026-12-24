@@ -10,6 +10,7 @@
   import CommandPalette from '../command/command-palette.svelte';
   import SidebarNav from './sidebar-nav.svelte';
   import { activeHref, type NavGroup } from './nav-types';
+  import { uiLocale, uiText } from '../../i18n';
 
   let {
     product,
@@ -26,7 +27,8 @@
     groups: NavGroup[];
     pathname: string;
     user?: { name: string; detail?: string; avatarUrl?: string | null; href?: string };
-    labels: { search: string; menu: string; logout: string; empty: string; skip: string };
+    /** `close` names the drawer's close button; it defaults to the library locale. */
+    labels: { search: string; menu: string; logout: string; empty: string; skip: string; close?: string };
     logoutAction?: string;
     /** Called by the command palette so the app can use its router. */
     onNavigate: (href: string) => void;
@@ -36,6 +38,7 @@
 
   let menuOpen = $state(false);
   let paletteOpen = $state(false);
+  const text = $derived(uiText($uiLocale));
 
   const items = $derived(groups.flatMap((group) => group.items.map((item) => ({ ...item, group: group.label }))));
   const current = $derived(items.find((item) => item.href === activeHref(items, pathname)));
@@ -120,7 +123,7 @@
   </div>
 </div>
 
-<Sheet bind:open={menuOpen} side="left" size="sm" title={product}>
+<Sheet bind:open={menuOpen} side="left" size="sm" title={product} closeLabel={labels.close ?? text.close}>
   <div class="flex h-[calc(100dvh-7rem)] flex-col">
     {@render sidebar(() => (menuOpen = false))}
   </div>

@@ -2,6 +2,7 @@
   import { Dialog } from 'bits-ui';
   import type { Snippet } from 'svelte';
   import Icon from '../icon/icon.svelte';
+  import { uiLocale, uiText } from '../../i18n';
 
   let {
     open = $bindable(false),
@@ -10,7 +11,7 @@
     size = 'md',
     title = '',
     description = '',
-    closeLabel = 'Đóng',
+    closeLabel,
     trigger,
     header,
     footer,
@@ -29,6 +30,7 @@
     children?: Snippet;
   } = $props();
 
+  const text = $derived(uiText($uiLocale));
   const widths = { sm: 'max-w-sm', md: 'max-w-lg', lg: 'max-w-xl', xl: 'max-w-2xl' };
   const placements = {
     right: 'inset-y-0 right-0 h-dvh w-full border-l',
@@ -42,7 +44,7 @@
 {#snippet closeButton()}
   <Dialog.Close
     class="ml-auto grid size-8 shrink-0 cursor-pointer place-items-center rounded-lg text-ink-muted hover:bg-surface-muted hover:text-ink"
-    aria-label={closeLabel}
+    aria-label={closeLabel ?? text.close}
   >
     <Icon name="close" />
   </Dialog.Close>

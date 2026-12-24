@@ -13,7 +13,7 @@ Live docs: [cset-ui-docs](https://cset-ui-docs.cset-software.workers.dev). LLM i
 The package is installed from the GitHub tag. Use bun.
 
 ```bash
-bun add github:cset-cbt/cset-ui#v0.6.1
+bun add github:cset-cbt/cset-ui#v0.7.0
 ```
 
 ### Peer dependencies
@@ -37,12 +37,11 @@ In your global stylesheet (for example `src/app.css`), import Tailwind first and
 ```css
 @import 'tailwindcss';
 @import 'cset-ui/styles.css';
-
-/* Optional: make dark: follow the data-theme switch, not the OS setting. */
-@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 ```
 
 `styles.css` scans the package's compiled `dist/` for utility classes, so you do not add a `@source` path. The Geist, Geist Mono and Geist Pixel fonts are bundled and loaded by `@font-face`; no font link is needed.
+
+cset-ui's classes sit in Tailwind's `components` layer, so your utilities (`rounded-none`, `bg-bg`, `shadow-float`) override them. `dark:` variants follow the `data-theme` switch, not the OS setting; the package defines that variant.
 
 ### 2. Theme before first paint
 
@@ -102,6 +101,36 @@ switchTheme(readTheme() === 'dark' ? 'light' : 'dark'); // animated wipe, instan
 
 CSS animations and transitions are turned off under `prefers-reduced-motion: reduce`. Svelte's JavaScript transitions (`slide`, `fly`) read the same preference, so every animation in the library respects it.
 
+Your own JavaScript transitions should do the same. `motionMs(ms)` returns `0` under reduced motion and `ms` otherwise:
+
+```svelte
+<div transition:fly={{ y: 8, duration: motionMs(200) }}>...</div>
+```
+
+### Language
+
+Default labels (close buttons, pagination, placeholders, the confirm dialog) are Vietnamese. Switch them once for the whole library:
+
+```ts
+import { setUiLocale } from 'cset-ui';
+
+setUiLocale('en'); // or 'vi', the default
+```
+
+Labels you pass explicitly always win. The library does not change the language by itself, so call `setUiLocale` from your own language switch (`LocaleToggle` only reports the choice).
+
+Call it in the browser (from `onMount` or `$effect`). The language is one module-level value, so on the server every request would share it; render server pages with explicit labels instead.
+
+### Search
+
+`foldText` normalises text for search: lowercase, tone marks removed, `đ` as `d`. Use it on both sides of every comparison, so "nguyen" finds "Nguyễn".
+
+```ts
+import { foldText } from 'cset-ui';
+
+const matches = members.filter((member) => foldText(member.name).includes(foldText(query.trim())));
+```
+
 ---
 
 ## Component catalog
@@ -116,10 +145,10 @@ Import from the package root:
 
 ### Overlays and actions
 
-- **`Button`**: `variant` `primary | secondary | ghost | danger`, `size` `sm | md | lg`; set `href` to render a link. `type` defaults to `button`.
+- **`Button`**: `variant` `primary | secondary | ghost | danger`, `size` `sm | md | lg`; set `href` to render a link. `type` defaults to `button`, so submit a form with `type="submit"`. `loading` disables the button, shows a spinner and sets `aria-busy`.
 - **`toast`, `Toast`, `Toaster`**: `toast.success(title, { description })` and friends; mount `Toaster` once.
-- **`Dialog`**: modal with `title`, `description`, `header`/`footer` snippets and an always-visible close button.
-- **`ConfirmDialog`**: yes/no confirmation for destructive actions; `onConfirm` and `onCancel`.
+- **`Dialog`**: modal with `title`, `description`, `header`/`footer` snippets and an always-visible close button. The header and footer stay pinned while the body scrolls. `dismissible={false}` ignores outside clicks and Escape, so typed input survives a stray tap.
+- **`ConfirmDialog`**: yes/no confirmation for destructive actions. Plain mode calls `onConfirm` and `onCancel`. Form mode (`action`, `fields`, optional `enhance`) POSTs a form: the confirm button shows a spinner, the dialog stays open on failure and closes on success.
 - **`Sheet`**: slide-over panel from `left`, `right`, `top` or `bottom`.
 - **`Tooltip`**: hover and focus hint with an optional shortcut; `triggerLabel` names icon-only triggers.
 - **`Popover`**: floating panel anchored to a trigger.
@@ -128,23 +157,23 @@ Import from the package root:
 
 ### Forms and controls
 
-- **`InputField`**: labelled input or textarea with `hint` and `error`, both linked for screen readers.
-- **`Select`**: dropdown from `items`, with optional colour swatches.
+- **`InputField`**: labelled input or textarea with `hint` and `error`, both linked for screen readers. `multiline` renders four rows unless `rows` is given; inputs are 16px on touch screens so iOS does not zoom.
+- **`Select`**: dropdown from `items`, with optional colour swatches, `hint` and `error`.
 - **`DatePicker`**: calendar popover bound to an ISO `YYYY-MM-DD` string.
-- **`Checkbox`**: boolean checkbox with a label; `name` writes a hidden field.
-- **`RadioGroup`**: single choice from `items`, with descriptions and a group `label`.
+- **`Checkbox`**: boolean checkbox with a label, `hint` and `error`; `name` writes a hidden field.
+- **`RadioGroup`**: single choice from `items`, with descriptions, a group `label`, `hint` and `error`.
 - **`Switch`**: boolean toggle with label and description.
 - **`Slider`**: range input in the accent colour.
-- **`SearchInput`**: search field with a leading icon.
+- **`SearchInput`**: search field with a leading icon. Enter submits only when the field has a `name` (a GET search); otherwise it cannot submit a surrounding form.
 - **`FormMessage`**: inline `error` or `success` message.
 
 ### Data display
 
 - **`Card`**: surface container; `ticks` adds corner marks, `interactive` adds a hover lift.
 - **`Badge`**: tag with `variant` `solid | outline | soft | schematic | pill`, `color` and an optional status dot.
-- **`Avatar`**: portrait with initials fallback and a status dot; `statusLabels` localises the status text.
+- **`Avatar`**: portrait with initials fallback and a status dot; `statusLabels` localises the status text. The image loads lazily.
 - **`AvatarGroup`**: stacked avatars with a `+N` overflow tile.
-- **`Table`**: styled table with `striped` and `hoverable` rows; scrolls sideways on small screens.
+- **`Table`**: styled table with `striped` and `hoverable` rows. Scrolls sideways on small screens, or with `stack` becomes a list of labelled cards on phones (give each cell `data-label`).
 - **`StatCard`**: metric tile; becomes a link when `href` is set.
 - **`EmptyState`**: placeholder with an icon, description and actions.
 - **`Skeleton`**: loading placeholder (`text`, `circular`, `rectangular`).
@@ -177,6 +206,9 @@ Import from the package root:
 - `readTheme`, `applyTheme`, `switchTheme`, type `Theme`: theme state.
 - `isActive`, `activeHref`, types `NavItem`, `NavGroup`: route matching for navigation.
 - `toast`, `toasts`, `dismissToast`, types `ToastItem`, `ToastOptions`, `ToastAction`, `ToastType`.
+- `setUiLocale`, type `UiLocale`: language of the default labels.
+- `foldText`: accent-insensitive normalisation for search.
+- `motionMs`: a duration that is `0` under reduced motion.
 
 Types for props and events are exported next to each component (for example `TabItem`, `SelectOption`, `RadioItem`, `MenuItem`, `CommandGroup`, `AccordionItem`, `BreadcrumbItem`, `SegmentedItem`).
 

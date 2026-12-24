@@ -2,7 +2,9 @@ import type { HTMLInputAttributes, HTMLTextareaAttributes } from 'svelte/element
 type Props = {
     label: string;
     value?: string | number | null;
+    /** Renders a textarea. Four rows unless `rows` is given. */
     multiline?: boolean;
+    rows?: number;
     hint?: string;
     error?: string;
     id?: string;

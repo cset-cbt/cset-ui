@@ -15,14 +15,38 @@
     items = [],
     name,
     label = '',
+    error,
+    hint,
     onValueChange,
     class: className = ''
-  }: { value?: string; items?: RadioItem[]; name?: string; label?: string; onValueChange?: (value: string) => void; class?: string } = $props();
+  }: {
+    value?: string;
+    items?: RadioItem[];
+    name?: string;
+    label?: string;
+    /** Validation message. Announced with the group and shown in danger colour. */
+    error?: string;
+    /** Help text, announced with the group. Replaced by `error` when both are set. */
+    hint?: string;
+    onValueChange?: (value: string) => void;
+    class?: string;
+  } = $props();
+
+  const uid = $props.id();
+  const messageId = `radio-message-${uid}`;
+  const message = $derived(error || hint);
 </script>
 
 {#if name}<input type="hidden" {name} {value} />{/if}
 
-<RadioGroup.Root bind:value aria-label={label || undefined} onValueChange={(next) => onValueChange?.(next)} class="space-y-2 {className}">
+<RadioGroup.Root
+  bind:value
+  aria-label={label || undefined}
+  aria-invalid={error ? true : undefined}
+  aria-describedby={message ? messageId : undefined}
+  onValueChange={(next) => onValueChange?.(next)}
+  class="space-y-2 {className}"
+>
   {#each items as item (item.value)}
     <label
       class="flex cursor-pointer items-start gap-3 rounded-[0.625rem] border p-3 select-none {value === item.value
@@ -39,3 +63,6 @@
     </label>
   {/each}
 </RadioGroup.Root>
+{#if message}
+  <p id={messageId} class="mt-2 text-xs {error ? 'text-danger' : 'text-ink-muted'}">{message}</p>
+{/if}
