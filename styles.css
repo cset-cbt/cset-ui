@@ -26,7 +26,7 @@
   font-style: normal;
   font-display: swap;
   /* Fence: 'v', '.', and digits 0-9 only. Geist Pixel has no Vietnamese
-     glyphs, so the browser is told never to use it for any other character. */
+     glyphs, so the browser is told never to use it for every other character. */
   unicode-range: U+76, U+2E, U+30-39;
 }
 
@@ -458,6 +458,9 @@
 .sheet-top[data-state='open'] {
   animation: cset-slide-bottom 260ms cubic-bezier(0.16, 1, 0.3, 1);
 }
+.sheet-top[data-state='closed'] {
+  animation: cset-slide-bottom 190ms ease-in reverse forwards;
+}
 
 @keyframes cset-fade-in {
   from {
@@ -540,5 +543,10 @@ html[data-theme-wipe]::view-transition-new(root) {
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .surface-card--interactive:hover {
+    transform: none;
   }
 }

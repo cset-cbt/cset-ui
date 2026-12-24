@@ -22,6 +22,7 @@
 <label class="inline-flex cursor-pointer items-center gap-2.5 select-none {disabled ? 'cursor-not-allowed opacity-50' : ''} {className}">
   {#if name}<input type="hidden" {name} value={checked ? 'true' : 'false'} />{/if}
   <Checkbox.Root
+    aria-label={label || undefined}
     bind:checked
     {disabled}
     onCheckedChange={(next) => onCheckedChange?.(next)}

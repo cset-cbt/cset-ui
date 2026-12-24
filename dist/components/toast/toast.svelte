@@ -4,6 +4,7 @@
   import { dismissToast, type ToastItem, type ToastType } from './toast-store';
   import Icon from '../icon/icon.svelte';
   import type { IconName } from '../icon/icons';
+  import { motionMs } from '../../motion';
 
   let { toast, closeLabel = 'Đóng thông báo' }: { toast: ToastItem; closeLabel?: string } = $props();
 
@@ -18,8 +19,8 @@
 
 <div
   class="surface-card relative flex items-start gap-3 overflow-hidden p-3.5 shadow-float"
-  transition:fly={{ y: 16, duration: 200, easing: cubicOut }}
-  role="status"
+  transition:fly={{ y: 16, duration: motionMs(200), easing: cubicOut }}
+  role={toast.type === 'error' ? 'alert' : 'status'}
 >
   <Icon name={looks[toast.type].icon} size={1.125} class="mt-0.5 {looks[toast.type].tone}" />
   <div class="min-w-0 flex-1">

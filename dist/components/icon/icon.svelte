@@ -1,7 +1,8 @@
 <script lang="ts">
   import { ICON_PATHS, type IconName } from './icons';
 
-  let { name, size = 1, class: className = '' }: { name: IconName; size?: number; class?: string } = $props();
+  // Decorative by default. Pass `label` when the icon alone must convey meaning.
+  let { name, size = 1, label = '', class: className = '' }: { name: IconName; size?: number; label?: string; class?: string } = $props();
 </script>
 
 <svg
@@ -13,7 +14,9 @@
   stroke-width="1.75"
   stroke-linecap="round"
   stroke-linejoin="round"
-  aria-hidden="true"
+  role={label ? 'img' : undefined}
+  aria-label={label || undefined}
+  aria-hidden={label ? undefined : 'true'}
 >
   <path d={ICON_PATHS[name]} />
 </svg>

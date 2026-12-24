@@ -1,120 +1,190 @@
 # cset-ui
 
-> Engineering-grade Blueprint / Schematic UI library for the CSET ecosystem, built natively on Svelte 5, Tailwind CSS v4, and Bits UI.
+> Blueprint / Schematic UI library for the CSET ecosystem, built on Svelte 5, Tailwind CSS v4 and Bits UI.
 
-`cset-ui` provides a unified, accessible, and high-performance component foundation for CSET web platforms (`mycset`, `cset-auth`, `cset-ui-docs`). It encodes the club's signature **Blueprint Schematic** design identity: self-hosted Geist typography, technical corner-ticks, monospaced eyebrow tags, hairline borders, and an accessible dual-theme system.
+`cset-ui` is the shared design system for CSET web apps (`mycset`, `cset-auth`, `cset-web`, `cset-ui-docs`). It provides accessible components, design tokens and a light and dark theme system. The look is the club's Blueprint identity: self-hosted Geist type, hairline borders, corner ticks and a faint grid.
+
+Live docs: [cset-ui-docs](https://cset-ui-docs.cset-software.workers.dev). LLM index: [`/llms.txt`](https://cset-ui-docs.cset-software.workers.dev/llms.txt), full reference: [`/llms-full.txt`](https://cset-ui-docs.cset-software.workers.dev/llms-full.txt).
 
 ---
 
 ## Installation
 
-Install directly from the GitHub repository pinned to the current stable release:
+The package is installed from the GitHub tag. Use bun.
 
 ```bash
-pnpm add github:cset-cbt/cset-ui#v0.4.0
+bun add github:cset-cbt/cset-ui#v0.6.1
 ```
 
-### Peer Dependencies
-- `svelte`: `^5.0.0`
-- `@sveltejs/kit`: `^2.0.0`
-- `tailwindcss`: `^4.0.0` (with `@tailwindcss/vite`)
+### Peer dependencies
+
+| Package | Range | Why |
+| :--- | :--- | :--- |
+| `svelte` | `^5.0.0` | Runes, snippets, transitions |
+| `@sveltejs/kit` | `^2.0.0` | Required by `VersionBadge` (`$app/environment`) |
+| `tailwindcss` | `^4.0.0` with `@tailwindcss/vite` | Styles are Tailwind v4 CSS |
+
+`bits-ui` is a regular dependency and installs with the package.
 
 ---
 
-## Configuration
+## Setup
 
-### 1. Stylesheet Integration
-In your application's global stylesheet (`src/app.css`):
+### 1. Stylesheet
+
+In your global stylesheet (for example `src/app.css`), import Tailwind first and cset-ui second:
 
 ```css
-@import "tailwindcss";
-@import "cset-ui/styles.css";
+@import 'tailwindcss';
+@import 'cset-ui/styles.css';
+
+/* Optional: make dark: follow the data-theme switch, not the OS setting. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 ```
 
-`cset-ui/styles.css` declares its own `@source` directive pointing directly at the compiled component files. Tailwind CSS v4 automatically resolves classes across the `@import` boundary without manual `@source` declarations in your app. Self-hosted Geist fonts are bundled automatically via Vite asset resolution.
+`styles.css` scans the package's compiled `dist/` for utility classes, so you do not add a `@source` path. The Geist, Geist Mono and Geist Pixel fonts are bundled and loaded by `@font-face`; no font link is needed.
 
-### 2. Anti-Flash Theme Setup
-Add this script inside the `<head>` of `src/app.html` to eliminate Flash of Unstyled Content (FOUC):
+### 2. Theme before first paint
+
+Add this to the `<head>` of `src/app.html`. It applies the saved choice before the page paints and falls back to light, the club default, never the OS setting:
 
 ```html
 <script>
   try {
-    var t = localStorage.getItem('cset-theme');
-    document.documentElement.dataset.theme =
-      t === 'light' || t === 'dark'
-        ? t
-        : matchMedia('(prefers-color-scheme: dark)').matches
-          ? 'dark'
-          : 'light';
+    document.documentElement.dataset.theme = localStorage.getItem('cset-theme') === 'dark' ? 'dark' : 'light';
   } catch (e) {}
 </script>
 ```
 
----
+### 3. Toasts (optional)
 
-## Component Catalog
-
-Import primitives directly from the package root:
+Mount `Toaster` once in your root layout if you use `toast`:
 
 ```svelte
 <script lang="ts">
-  import {
-    Button,
-    Card,
-    InputField,
-    Select,
-    Switch,
-    DatePicker,
-    Dialog,
-    Sheet,
-    toast,
-    Badge,
-    Avatar,
-    Tabs,
-    Pagination,
-    Table,
-    Accordion,
-    Breadcrumb,
-    Skeleton,
-    PageHeader,
-    ThemeToggle,
-    CircuitDivider
-  } from 'cset-ui';
+  import { Toaster } from 'cset-ui';
 </script>
+
+<Toaster position="bottom-right" />
 ```
-
-### 1. Overlays & Feedback
-- **`Button`**: Tactile interactive button with `primary`, `secondary`, `danger` variants, automatic `<a>` link mode, and loading state.
-- **`Toast` (Sonner)**: Stacked toast notifications via `toast.success()`, `toast.error()`, `toast.warning()`, `toast.info()`.
-- **`Dialog` (Modal)**: Accessible modal dialog with backdrop blur, focus trapping, and header/footer snippets.
-- **`Sheet` (Drawer)**: Slide-out panel supporting `left`, `right`, `top`, `bottom` orientations.
-
-### 2. Forms & Controls
-- **`InputField`**: Monospace label, error text slot, and technical corner accents.
-- **`Select`**: Custom dropdown with keyboard accessibility and category color swatches.
-- **`DatePicker`**: Calendar popover selector with ISO 8601 string value binding.
-- **`Switch`**: Boolean toggle switch with smooth physical slide.
-
-### 3. Data Display & Navigation
-- **`Card`**: Signature Blueprint container with technical corner-ticks.
-- **`Badge`**: Status and category tags with semantic variant colors.
-- **`Avatar` & `AvatarGroup`**: User portraits with automatic monogram initials fallback.
-- **`Tabs`**: Tabbed view switcher with sliding active indicator.
-- **`Pagination`**: Directional and numeric page navigation.
-- **`Table`**: Striped data table with hoverable rows and hairline dividers.
-- **`Accordion`**: Collapsible FAQ and disclosure panels.
-- **`Breadcrumb`**: Hierarchical route trail with chevron separators.
-- **`Skeleton`**: Shimmering placeholder box preventing layout shifts.
-- **`PageHeader`**: Consistent section header with eyebrow badge.
-
-### 4. Utilities
-- **`ThemeToggle`**: Light/Dark theme switcher with smooth luminescence transition.
-- **`CircuitDivider`**: Schematic circuit-trace decorative divider.
-- **`KeyboardIllustration`**: Blueprint keyboard visual component.
 
 ---
 
-## Example Usage
+## Theming
+
+Every colour is a CSS custom property set on `:root` (light) and `[data-theme='dark']`. Components read these tokens, so they follow the active theme with no extra code.
+
+| Token | Use |
+| :--- | :--- |
+| `--ui-bg` | Page background |
+| `--ui-surface`, `--ui-surface-muted` | Cards, inputs, hover fills |
+| `--ui-border`, `--ui-border-strong` | Hairlines and control outlines |
+| `--ui-ink`, `--ui-ink-muted` | Primary and secondary text |
+| `--ui-accent`, `--ui-accent-solid`, `--ui-on-accent-solid` | Links, focus, primary buttons |
+| `--ui-danger`, `--ui-danger-solid`, `--ui-on-danger-solid` | Errors and destructive actions |
+| `--ui-success`, `--ui-warning` | Status colour |
+| `--ui-focus` | Focus ring |
+| `--ui-logo` | Logo fill |
+
+In Tailwind, use the matching classes (`bg-surface`, `text-ink`, `text-ink-muted`, `border-border`, `bg-accent-solid`, `text-danger`). Do not hard-code hex colours in app code; they break one of the two themes.
+
+Theme helpers are exported for custom toggles:
+
+```ts
+import { readTheme, applyTheme, switchTheme, type Theme } from 'cset-ui';
+
+switchTheme(readTheme() === 'dark' ? 'light' : 'dark'); // animated wipe, instant under reduced motion
+```
+
+`applyTheme` switches without the wipe. Both store the choice under `cset-theme`.
+
+### Motion
+
+CSS animations and transitions are turned off under `prefers-reduced-motion: reduce`. Svelte's JavaScript transitions (`slide`, `fly`) read the same preference, so every animation in the library respects it.
+
+---
+
+## Component catalog
+
+Import from the package root:
+
+```svelte
+<script lang="ts">
+  import { Button, Dialog, InputField, Select, toast } from 'cset-ui';
+</script>
+```
+
+### Overlays and actions
+
+- **`Button`**: `variant` `primary | secondary | ghost | danger`, `size` `sm | md | lg`; set `href` to render a link. `type` defaults to `button`.
+- **`toast`, `Toast`, `Toaster`**: `toast.success(title, { description })` and friends; mount `Toaster` once.
+- **`Dialog`**: modal with `title`, `description`, `header`/`footer` snippets and an always-visible close button.
+- **`ConfirmDialog`**: yes/no confirmation for destructive actions; `onConfirm` and `onCancel`.
+- **`Sheet`**: slide-over panel from `left`, `right`, `top` or `bottom`.
+- **`Tooltip`**: hover and focus hint with an optional shortcut; `triggerLabel` names icon-only triggers.
+- **`Popover`**: floating panel anchored to a trigger.
+- **`DropdownMenu`**: action menu from `items`, with shortcuts, `danger` items and `'separator'`.
+- **`CommandPalette`**: searchable command list, opened with Ctrl K or Cmd K.
+
+### Forms and controls
+
+- **`InputField`**: labelled input or textarea with `hint` and `error`, both linked for screen readers.
+- **`Select`**: dropdown from `items`, with optional colour swatches.
+- **`DatePicker`**: calendar popover bound to an ISO `YYYY-MM-DD` string.
+- **`Checkbox`**: boolean checkbox with a label; `name` writes a hidden field.
+- **`RadioGroup`**: single choice from `items`, with descriptions and a group `label`.
+- **`Switch`**: boolean toggle with label and description.
+- **`Slider`**: range input in the accent colour.
+- **`SearchInput`**: search field with a leading icon.
+- **`FormMessage`**: inline `error` or `success` message.
+
+### Data display
+
+- **`Card`**: surface container; `ticks` adds corner marks, `interactive` adds a hover lift.
+- **`Badge`**: tag with `variant` `solid | outline | soft | schematic | pill`, `color` and an optional status dot.
+- **`Avatar`**: portrait with initials fallback and a status dot; `statusLabels` localises the status text.
+- **`AvatarGroup`**: stacked avatars with a `+N` overflow tile.
+- **`Table`**: styled table with `striped` and `hoverable` rows; scrolls sideways on small screens.
+- **`StatCard`**: metric tile; becomes a link when `href` is set.
+- **`EmptyState`**: placeholder with an icon, description and actions.
+- **`Skeleton`**: loading placeholder (`text`, `circular`, `rectangular`).
+- **`Accordion`**: list of disclosure items, one open at a time.
+- **`Collapsible`**: single disclosure panel.
+
+### Navigation and layout
+
+- **`Tabs`**: tab switcher with `segmented` or `line` variant.
+- **`SegmentedControl`**: compact group of mutually exclusive options, as buttons or links.
+- **`Pagination`**: page controls with collapsed page numbers and translatable labels.
+- **`Breadcrumb`**: hierarchy trail; `label` names the landmark.
+- **`PageHeader`**: eyebrow, title, description and an `actions` snippet.
+- **`ScrollArea`**: bounded scroll region with a slim scrollbar.
+- **`TopNav`**: horizontal header with a sliding active indicator and a mobile menu.
+- **`AppShell`**: application frame with a grouped sidebar, command palette and mobile drawer. You supply routing through `onNavigate`.
+- **`Icon`**: one of 38 single-weight line icons. `ICON_PATHS` and `IconName` are exported. Decorative unless you pass `label`.
+
+### Utilities
+
+- **`Logo`**: CSET wordmark as SVG, coloured by the theme.
+- **`ThemeToggle`**: light and dark switch with an animated wipe.
+- **`LocaleToggle`**: Vietnamese and English switch (`value`, `onLocaleChange`).
+- **`VersionBadge`**: shows the consuming app's `kit.version.name`.
+- **`CircuitDivider`**: decorative divider between sections.
+- **`KeyboardIllustration`**: decorative keyboard line drawing.
+
+### Helpers
+
+- `readTheme`, `applyTheme`, `switchTheme`, type `Theme`: theme state.
+- `isActive`, `activeHref`, types `NavItem`, `NavGroup`: route matching for navigation.
+- `toast`, `toasts`, `dismissToast`, types `ToastItem`, `ToastOptions`, `ToastAction`, `ToastType`.
+
+Types for props and events are exported next to each component (for example `TabItem`, `SelectOption`, `RadioItem`, `MenuItem`, `CommandGroup`, `AccordionItem`, `BreadcrumbItem`, `SegmentedItem`).
+
+Copy-ready examples for every component are in the docs.
+
+---
+
+## Example
 
 ```svelte
 <script lang="ts">
@@ -123,29 +193,21 @@ Import primitives directly from the package root:
   let email = $state('');
   let role = $state('developer');
 
-  function handleSave() {
-    toast.success('Settings synchronized');
+  function save() {
+    toast.success('Settings synchronised');
   }
 </script>
 
 <Card class="p-6">
-  <PageHeader
-    eyebrow="SETTINGS"
-    title="Member Access"
-    description="Configure identity federation and workspace roles."
-  />
+  <PageHeader eyebrow="SETTINGS" title="Member access">
+    Configure identity federation and workspace roles.
+  </PageHeader>
 
-  <form onsubmit={handleSave} class="space-y-4 mt-6">
-    <InputField
-      label="EMAIL ADDRESS"
-      name="email"
-      type="email"
-      bind:value={email}
-      required
-    />
+  <form onsubmit={save} class="mt-6 space-y-4">
+    <InputField label="Email address" name="email" type="email" bind:value={email} required />
 
     <Select
-      label="SYSTEM ROLE"
+      label="System role"
       items={[
         { value: 'admin', label: 'Administrator' },
         { value: 'developer', label: 'Developer' }
@@ -153,7 +215,7 @@ Import primitives directly from the package root:
       bind:value={role}
     />
 
-    <Button type="submit" size="sm">Save Configuration</Button>
+    <Button type="submit" size="sm">Save configuration</Button>
   </form>
 </Card>
 ```
@@ -163,15 +225,21 @@ Import primitives directly from the package root:
 ## Development
 
 ```bash
-pnpm install
-pnpm package  # build dist and copy styles
-pnpm check    # run svelte-check diagnostics
+bun install
+bun run check    # svelte-check: must report 0 errors and 0 warnings
+bun run package  # rebuild dist/ and copy src/lib/styles.css to styles.css
 ```
 
----
+Components live in `src/lib/components/`, shared tokens and utilities in `src/lib/styles.css`, and the public surface in `src/lib/index.ts`. Keep files under 200 lines, split composite widgets into sub-modules, and use Svelte 5 runes only.
 
-## Documentation & LLM Endpoints
+## Release process
 
-- **Live Documentation**: [cset-ui-docs](https://cset-ui-docs.cset-software.workers.dev)
-- **Lightweight Index**: [`/llms.txt`](https://cset-ui-docs.cset-software.workers.dev/llms.txt)
-- **Complete API Reference**: [`/llms-full.txt`](https://cset-ui-docs.cset-software.workers.dev/llms-full.txt)
+Apps pin a git tag, so a release is a commit plus a tag. `dist/` and the root `styles.css` are committed build output.
+
+1. Update `version` in `package.json` and add a `## [x.y.z]` entry to `CHANGELOG.md` (Keep a Changelog format).
+2. Run `bun run check` and `bun run package`. Both must pass.
+3. Commit `src/`, `dist/`, `styles.css`, `package.json`, `CHANGELOG.md` and `README.md` as `chore: release x.y.z`.
+4. Tag and push: `git tag vx.y.z && git push origin main vx.y.z`.
+5. Update the pinned tag in each consuming app (`bun add github:cset-cbt/cset-ui#vx.y.z`) and in `cset-ui-docs`.
+
+Never move a published tag. Ship a fix as a new patch version.

@@ -24,7 +24,7 @@
 </script>
 
 <Popover.Root bind:open {onOpenChange}>
-  <Popover.Trigger class="outline-none">{@render trigger?.()}</Popover.Trigger>
+  <Popover.Trigger>{@render trigger?.()}</Popover.Trigger>
   <Popover.Portal>
     <Popover.Content {side} {align} {sideOffset} class="float-layer z-[60] p-3 outline-none {className}">
       {@render children?.()}

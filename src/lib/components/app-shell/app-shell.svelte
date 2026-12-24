@@ -6,6 +6,7 @@
   import Sheet from '../sheet/sheet.svelte';
   import Icon from '../icon/icon.svelte';
   import Avatar from '../avatar/avatar.svelte';
+  import { motionMs } from '../../motion';
   import CommandPalette from '../command/command-palette.svelte';
   import SidebarNav from './sidebar-nav.svelte';
   import { activeHref, type NavGroup } from './nav-types';
@@ -111,7 +112,7 @@
 
     <main id="content" class="min-w-0 flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       {#key pathname}
-        <div class="mx-auto w-full max-w-[90rem]" in:fly={{ y: 8, duration: 220, easing: cubicOut }}>
+        <div class="mx-auto w-full max-w-[90rem]" in:fly={{ y: 8, duration: motionMs(220), easing: cubicOut }}>
           {@render children()}
         </div>
       {/key}

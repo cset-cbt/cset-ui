@@ -41,4 +41,9 @@
       background-position: -100% 0;
     }
   }
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton {
+      animation: none;
+    }
+  }
 </style>

@@ -4,6 +4,7 @@
   import Icon from '../icon/icon.svelte';
   import { slide } from 'svelte/transition';
   import { activeHref } from '../app-shell/nav-types';
+  import { motionMs } from '../../motion';
 
   let {
     product = '',
@@ -74,7 +75,7 @@
   </div>
 
   {#if menuOpen}
-    <nav class="flex flex-col gap-1 border-t border-border px-4 py-3 lg:hidden" transition:slide={{ duration: 200 }}>
+    <nav class="flex flex-col gap-1 border-t border-border px-4 py-3 lg:hidden" transition:slide={{ duration: motionMs(200) }}>
       {#each items as item (item.href)}
         <a
           href={item.href}

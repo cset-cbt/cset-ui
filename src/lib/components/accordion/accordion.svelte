@@ -12,6 +12,7 @@
   import { slide } from 'svelte/transition';
   import type { Snippet } from 'svelte';
   import Icon from '../icon/icon.svelte';
+  import { motionMs } from '../../motion';
 
   let {
     items = [],
@@ -33,7 +34,7 @@
       <Accordion.Content forceMount>
         {#snippet child({ props, open })}
           {#if open}
-            <div {...props} transition:slide={{ duration: 180 }} class="px-4 pb-4 text-sm leading-relaxed text-ink-muted">
+            <div {...props} transition:slide={{ duration: motionMs(180) }} class="px-4 pb-4 text-sm leading-relaxed text-ink-muted">
               {#if item.content}<p>{item.content}</p>{/if}
               {@render content?.(item)}
             </div>

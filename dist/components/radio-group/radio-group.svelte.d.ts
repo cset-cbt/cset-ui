@@ -9,6 +9,7 @@ type $$ComponentProps = {
     value?: string;
     items?: RadioItem[];
     name?: string;
+    label?: string;
     onValueChange?: (value: string) => void;
     class?: string;
 };

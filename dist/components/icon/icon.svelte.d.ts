@@ -2,6 +2,7 @@ import { type IconName } from './icons';
 type $$ComponentProps = {
     name: IconName;
     size?: number;
+    label?: string;
     class?: string;
 };
 declare const Icon: import("svelte").Component<$$ComponentProps, {}, "">;

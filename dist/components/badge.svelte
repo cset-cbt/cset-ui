@@ -60,6 +60,13 @@
   .badge--outline {
     background: transparent;
   }
+  .badge--schematic {
+    border-radius: 0;
+    border-style: dashed;
+    background: transparent;
+    font-family: var(--font-mono);
+    letter-spacing: 0.04em;
+  }
   .badge--solid {
     color: var(--ui-surface);
     background: var(--tone);

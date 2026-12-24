@@ -28,6 +28,8 @@
   } = $props();
 
   let open = $state(false);
+  const uid = $props.id();
+  const labelId = `date-picker-label-${uid}`;
   // Follows the selected value until the member pages to another month.
   let view = $derived.by(() => {
     const date = value ? new Date(`${value}T00:00:00`) : new Date();
@@ -39,6 +41,7 @@
     Array.from({ length: 7 }, (_, i) => new Intl.DateTimeFormat(locale, { weekday: 'narrow' }).format(new Date(2024, 0, 1 + i)))
   );
   const display = $derived(value ? new Intl.DateTimeFormat(locale).format(new Date(`${value}T00:00:00`)) : '');
+  const fullDateFormat = $derived(new Intl.DateTimeFormat(locale, { dateStyle: 'full' }));
 
   function shift(delta: number) {
     const date = new Date(view.year, view.month + delta, 1);
@@ -53,10 +56,15 @@
 </script>
 
 <div class="field w-full">
-  {#if label}<span class="field-label">{label}</span>{/if}
+  {#if label}<span id={labelId} class="field-label">{label}</span>{/if}
   {#if name}<input type="hidden" {name} {value} />{/if}
   <Popover.Root bind:open>
-    <Popover.Trigger class="select-trigger w-full" {disabled} aria-label={label || placeholder}>
+    <Popover.Trigger
+      class="select-trigger w-full"
+      {disabled}
+      aria-labelledby={label ? labelId : undefined}
+      aria-label={label ? undefined : placeholder}
+    >
       <span class={display ? '' : 'text-ink-muted'}>{display || placeholder}</span>
       <Icon name="calendar" class="text-ink-muted" />
     </Popover.Trigger>
@@ -77,6 +85,8 @@
               <button
                 type="button"
                 class="h-8 cursor-pointer rounded-lg {iso === value ? 'bg-accent-solid font-semibold text-on-accent-solid' : 'hover:bg-surface-muted'}"
+                aria-label={fullDateFormat.format(new Date(`${iso}T00:00:00`))}
+                aria-pressed={iso === value}
                 onclick={() => pick(iso)}
               >
                 {day}

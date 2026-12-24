@@ -1,8 +1,11 @@
+type Status = 'online' | 'busy' | 'away' | 'offline';
 type $$ComponentProps = {
     src?: string | null;
     name?: string;
     size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
-    status?: 'online' | 'busy' | 'away' | 'offline';
+    status?: Status;
+    /** Screen-reader text per status. Defaults are English. */
+    statusLabels?: Partial<Record<Status, string>>;
     class?: string;
 };
 declare const Avatar: import("svelte").Component<$$ComponentProps, {}, "">;

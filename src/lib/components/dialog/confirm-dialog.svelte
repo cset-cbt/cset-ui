@@ -33,7 +33,17 @@
   }
 </script>
 
-<Dialog bind:open {title} {description} {size} closeLabel={cancelText}>
+<Dialog
+  bind:open
+  {title}
+  {description}
+  {size}
+  closeLabel={cancelText}
+  onOpenChange={(next) => {
+    // Esc, the close button and the overlay dismiss without a button; treat that as cancel.
+    if (!next) onCancel?.();
+  }}
+>
   {#if children}
     <div class="text-sm leading-relaxed text-ink">{@render children()}</div>
   {/if}

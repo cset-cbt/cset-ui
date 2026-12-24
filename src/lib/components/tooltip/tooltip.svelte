@@ -5,6 +5,7 @@
   let {
     content = '',
     shortcut = '',
+    triggerLabel = '',
     delayDuration = 200,
     side = 'top',
     align = 'center',
@@ -14,6 +15,8 @@
   }: {
     content?: string;
     shortcut?: string;
+    /** Accessible name of the trigger. Needed when the trigger is an icon only. */
+    triggerLabel?: string;
     delayDuration?: number;
     side?: 'top' | 'right' | 'bottom' | 'left';
     align?: 'start' | 'center' | 'end';
@@ -25,7 +28,7 @@
 
 <Tooltip.Provider {delayDuration}>
   <Tooltip.Root>
-    <Tooltip.Trigger class="inline-flex outline-none">{@render children?.()}</Tooltip.Trigger>
+    <Tooltip.Trigger class="inline-flex" aria-label={triggerLabel || undefined}>{@render children?.()}</Tooltip.Trigger>
     <Tooltip.Portal>
       <Tooltip.Content
         {side}

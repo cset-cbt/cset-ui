@@ -43,7 +43,7 @@
     <DropdownMenu.Content {side} {align} {sideOffset} class="float-layer z-[60] min-w-48 p-1 outline-none {className}">
       {#each items as item, index (item === 'separator' ? `separator-${index}` : item.id)}
         {#if item === 'separator'}
-          <div class="my-1 h-px bg-border"></div>
+          <DropdownMenu.Separator class="my-1 h-px bg-border" />
         {:else}
           <DropdownMenu.Item
             disabled={item.disabled}

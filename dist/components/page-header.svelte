@@ -17,7 +17,7 @@
     {/if}
     <h1 class="text-[1.625rem] leading-tight font-semibold text-ink sm:text-3xl">{title}</h1>
     {#if children}
-      <p class="mt-1.5 max-w-[65ch] text-sm leading-relaxed text-ink-muted">{@render children()}</p>
+      <div class="mt-1.5 max-w-[65ch] text-sm leading-relaxed text-ink-muted">{@render children()}</div>
     {/if}
   </div>
   {#if actions}

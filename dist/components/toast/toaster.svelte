@@ -22,7 +22,7 @@
   };
 </script>
 
-<div class="pointer-events-none fixed z-[80] flex w-full max-w-sm flex-col gap-2 p-4 {positions[position]}" aria-label={label}>
+<div class="pointer-events-none fixed z-[80] flex w-full max-w-sm flex-col gap-2 p-4 {positions[position]}" role="region" aria-label={label}>
   {#each $toasts as item (item.id)}
     <div class="pointer-events-auto"><Toast toast={item} {closeLabel} /></div>
   {/each}

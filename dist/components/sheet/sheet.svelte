@@ -39,9 +39,18 @@
   const width = $derived(side === 'left' || side === 'right' ? widths[size] : '');
 </script>
 
+{#snippet closeButton()}
+  <Dialog.Close
+    class="ml-auto grid size-8 shrink-0 cursor-pointer place-items-center rounded-lg text-ink-muted hover:bg-surface-muted hover:text-ink"
+    aria-label={closeLabel}
+  >
+    <Icon name="close" />
+  </Dialog.Close>
+{/snippet}
+
 <Dialog.Root bind:open {onOpenChange}>
   {#if trigger}
-    <Dialog.Trigger class="outline-none">{@render trigger()}</Dialog.Trigger>
+    <Dialog.Trigger>{@render trigger()}</Dialog.Trigger>
   {/if}
 
   <Dialog.Portal>
@@ -49,8 +58,8 @@
     <Dialog.Content
       class="sheet-{side} fixed z-50 flex flex-col overflow-y-auto border-border bg-surface shadow-float outline-none {placements[side]} {width}"
     >
-      {#if title || header}
-        <div class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-border bg-surface px-5 py-4 sm:px-6">
+      <div class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-border bg-surface px-5 py-4 sm:px-6">
+        {#if title || description || header}
           <div class="min-w-0">
             {#if title}
               <Dialog.Title class="text-lg font-semibold tracking-tight text-ink">{title}</Dialog.Title>
@@ -60,19 +69,14 @@
             {/if}
             {@render header?.()}
           </div>
-          <Dialog.Close
-            class="grid size-8 shrink-0 cursor-pointer place-items-center rounded-lg text-ink-muted hover:bg-surface-muted hover:text-ink"
-            aria-label={closeLabel}
-          >
-            <Icon name="close" />
-          </Dialog.Close>
-        </div>
-      {/if}
+        {/if}
+        {@render closeButton()}
+      </div>
 
       <div class="flex-1 space-y-4 px-5 py-5 sm:px-6">{@render children?.()}</div>
 
       {#if footer}
-        <div class="sticky bottom-0 flex items-center justify-end gap-2 border-t border-border bg-surface px-5 py-4 sm:px-6">
+        <div class="sticky bottom-0 flex flex-wrap items-center justify-end gap-2 border-t border-border bg-surface px-5 py-4 sm:px-6">
           {@render footer()}
         </div>
       {/if}

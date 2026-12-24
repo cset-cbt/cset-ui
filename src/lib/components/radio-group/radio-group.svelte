@@ -14,14 +14,15 @@
     value = $bindable(''),
     items = [],
     name,
+    label = '',
     onValueChange,
     class: className = ''
-  }: { value?: string; items?: RadioItem[]; name?: string; onValueChange?: (value: string) => void; class?: string } = $props();
+  }: { value?: string; items?: RadioItem[]; name?: string; label?: string; onValueChange?: (value: string) => void; class?: string } = $props();
 </script>
 
 {#if name}<input type="hidden" {name} {value} />{/if}
 
-<RadioGroup.Root bind:value onValueChange={(next) => onValueChange?.(next)} class="space-y-2 {className}">
+<RadioGroup.Root bind:value aria-label={label || undefined} onValueChange={(next) => onValueChange?.(next)} class="space-y-2 {className}">
   {#each items as item (item.value)}
     <label
       class="flex cursor-pointer items-start gap-3 rounded-[0.625rem] border p-3 select-none {value === item.value

@@ -4,6 +4,7 @@ export interface BreadcrumbItem {
 }
 type $$ComponentProps = {
     items?: BreadcrumbItem[];
+    label?: string;
     class?: string;
 };
 declare const Breadcrumb: import("svelte").Component<$$ComponentProps, {}, "">;

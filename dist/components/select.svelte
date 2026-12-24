@@ -36,14 +36,16 @@
   } = $props();
 
   const selected = $derived(items.find((item) => item.value === value));
+  const uid = $props.id();
+  const labelId = `select-label-${uid}`;
 </script>
 
 <div class="field relative w-full {className}">
   {#if label}
-    <span class="field-label">{label}</span>
+    <span id={labelId} class="field-label">{label}</span>
   {/if}
   {#if name}
-    <input type="hidden" {name} {value} {required} />
+    <input type="hidden" {name} {value} />
   {/if}
 
   <Select.Root
@@ -52,7 +54,12 @@
     {disabled}
     onValueChange={(next) => onValueChange?.(next)}
   >
-    <Select.Trigger class="select-trigger w-full {size === 'sm' ? 'select-trigger--sm' : ''}" aria-label={label || placeholder}>
+    <Select.Trigger
+      class="select-trigger w-full {size === 'sm' ? 'select-trigger--sm' : ''}"
+      aria-labelledby={label ? labelId : undefined}
+      aria-label={label ? undefined : placeholder}
+      aria-required={required || undefined}
+    >
       <span class="flex min-w-0 items-center gap-2">
         {#if selected?.color}
           <span class="size-2 shrink-0 rounded-full" style="background-color: {selected.color}"></span>

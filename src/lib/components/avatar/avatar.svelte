@@ -1,15 +1,20 @@
 <script lang="ts">
+  type Status = 'online' | 'busy' | 'away' | 'offline';
+
   let {
     src,
     name = '',
     size = 'md',
     status,
+    statusLabels = {},
     class: className = ''
   }: {
     src?: string | null;
     name?: string;
     size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
-    status?: 'online' | 'busy' | 'away' | 'offline';
+    status?: Status;
+    /** Screen-reader text per status. Defaults are English. */
+    statusLabels?: Partial<Record<Status, string>>;
     class?: string;
   } = $props();
 
@@ -24,6 +29,7 @@
 
   const sizes = { xs: 'size-6 text-[0.625rem]', sm: 'size-8 text-xs', md: 'size-10 text-[0.8125rem]', lg: 'size-12 text-sm', xl: 'size-16 text-lg' };
   const statusColors = { online: 'bg-success', busy: 'bg-danger', away: 'bg-warning', offline: 'bg-ink-muted' };
+  const statusNames: Record<Status, string> = { online: 'Online', busy: 'Busy', away: 'Away', offline: 'Offline' };
 </script>
 
 <div class="relative inline-flex shrink-0 select-none {className}">
@@ -35,6 +41,10 @@
     {/if}
   </div>
   {#if status}
-    <span class="absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full ring-2 ring-surface {statusColors[status]}" aria-label={status}></span>
+    <span
+      class="absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full ring-2 ring-surface {statusColors[status]}"
+      role="img"
+      aria-label={statusLabels[status] ?? statusNames[status]}
+    ></span>
   {/if}
 </div>
