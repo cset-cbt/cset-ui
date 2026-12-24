@@ -29,14 +29,6 @@
     children?: Snippet;
   } = $props();
 
-          wrapper: 'fixed inset-y-0 left-0 z-50 h-full w-full max-w-md border-r border-border',
-          flyParams: { x: -320, duration: 220, easing: cubicOut }
-          wrapper: 'fixed inset-x-0 bottom-0 z-50 max-h-[85vh] w-full border-t border-border rounded-t-2xl',
-          flyParams: { y: 320, duration: 220, easing: cubicOut }
-          wrapper: 'fixed inset-x-0 top-0 z-50 max-h-[85vh] w-full border-b border-border rounded-b-2xl',
-          flyParams: { y: -320, duration: 220, easing: cubicOut }
-          wrapper: 'fixed inset-y-0 right-0 z-50 h-full w-full max-w-md border-l border-border',
-          flyParams: { x: 320, duration: 220, easing: cubicOut }
   const widths = { sm: 'max-w-sm', md: 'max-w-lg', lg: 'max-w-xl', xl: 'max-w-2xl' };
   const placements = {
     right: 'inset-y-0 right-0 h-dvh w-full border-l',
@@ -53,12 +45,6 @@
   {/if}
 
   <Dialog.Portal>
-    <Dialog.Overlay class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm" />
-    <Dialog.Content class="{sideStyles.wrapper} bg-surface/98 p-6 shadow-2xl backdrop-blur-xl outline-none overflow-y-auto flex flex-col justify-between">
-      <div
-        class="w-full h-full flex flex-col justify-between"
-        transition:fly={sideStyles.flyParams}
-      >
     <Dialog.Overlay class="overlay-layer fixed inset-0 z-50" />
     <Dialog.Content
       class="sheet-{side} fixed z-50 flex flex-col overflow-y-auto border-border bg-surface shadow-float outline-none {placements[side]} {width}"

@@ -7,13 +7,16 @@ Strict operational directives for AI agents operating inside the `@cset/cset-ui`
 
 - **Repository Role**: The single source of truth for the CSET design system: Blueprint / Schematic aesthetic, UI primitives, tokens, and theme management across all CSET apps (`mycset`, `auth`, `cset-web`, `cset-ui-docs`).
 - **Tech Stack**:
-  - Runtime: Svelte 5 (Runes / Snippets / Modern syntax)
+  - Runtime: Svelte 5 (Strict Runes Syntax: $props, $state, $derived, $effect, snippet)
+  - Svelte 5 Syntax Requirement: Strictly forbid legacy Svelte 4 syntax (`export let ...`, `$$props`, `$$restProps`, `on:click`). All components must use Svelte 5 runes:
+    - Component props: `let { value = $bindable(''), label, onclick, children }: Props = $props();`
+    - Snippets: Use snippets and `{@render ...}` instead of `<slot />`.
+    - Event handlers: `onclick`, `onkeydown`, `onsubmit` (never use `on:click` or other `on:*` legacy directives).
   - Primitives: `bits-ui` (headless accessible components)
   - Styling: Tailwind CSS v4 (`styles.css`, `@theme`, `@utility`)
   - Target: Packaging via `@sveltejs/package` into `./dist`
   - Typography: Self-hosted Geist Sans, Geist Mono, Geist Pixel
   - Package Manager: `bun` (strictly use `bun`, `bun run package`, `bun run check`)
-
 ---
 
 ## 2. Component Design & Contribution Guidelines
