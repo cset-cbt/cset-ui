@@ -4,6 +4,9 @@ type $$ComponentProps = {
     pageSize?: number;
     siblingCount?: number;
     pageLabel?: string;
+    label?: string;
+    previousLabel?: string;
+    nextLabel?: string;
     onPageChange?: (page: number) => void;
     class?: string;
 };

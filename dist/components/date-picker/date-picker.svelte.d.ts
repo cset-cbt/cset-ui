@@ -6,6 +6,8 @@ type $$ComponentProps = {
     disabled?: boolean;
     locale?: string;
     todayLabel?: string;
+    previousLabel?: string;
+    nextLabel?: string;
     onValueChange?: (value: string) => void;
 };
 declare const DatePicker: import("svelte").Component<$$ComponentProps, {}, "value">;

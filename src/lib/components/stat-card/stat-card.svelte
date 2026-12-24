@@ -17,6 +17,7 @@
     {label}
     {#if icon}<Icon name={icon} class="text-accent" />{/if}
   </span>
-  <span class="mt-2 block font-mono text-2xl font-semibold text-ink tabular-nums">{value}</span>
+  <!-- Mono digits for counts; words stay in the UI face, which covers Vietnamese. -->
+  <span class="mt-2 block text-2xl font-semibold text-ink {typeof value === 'number' ? 'font-mono tabular-nums' : ''}">{value}</span>
   {#if detail}<span class="mt-0.5 block text-xs text-ink-muted">{detail}</span>{/if}
 </svelte:element>

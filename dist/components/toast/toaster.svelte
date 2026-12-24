@@ -3,8 +3,14 @@
   import Toast from './toast.svelte';
 
   let {
-    position = 'bottom-right'
-  }: { position?: 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left' | 'top-center' | 'bottom-center' } = $props();
+    position = 'bottom-right',
+    label = 'Thông báo',
+    closeLabel = 'Đóng thông báo'
+  }: {
+    position?: 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left' | 'top-center' | 'bottom-center';
+    label?: string;
+    closeLabel?: string;
+  } = $props();
 
   const positions = {
     'top-left': 'top-0 left-0',
@@ -16,8 +22,8 @@
   };
 </script>
 
-<div class="pointer-events-none fixed z-[80] flex w-full max-w-sm flex-col gap-2 p-4 {positions[position]}" aria-label="Thông báo">
+<div class="pointer-events-none fixed z-[80] flex w-full max-w-sm flex-col gap-2 p-4 {positions[position]}" aria-label={label}>
   {#each $toasts as item (item.id)}
-    <div class="pointer-events-auto"><Toast toast={item} /></div>
+    <div class="pointer-events-auto"><Toast toast={item} {closeLabel} /></div>
   {/each}
 </div>

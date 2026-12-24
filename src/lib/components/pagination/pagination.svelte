@@ -8,6 +8,9 @@
     pageSize = 10,
     siblingCount = 1,
     pageLabel = 'Trang',
+    label = 'Phân trang',
+    previousLabel = 'Trang trước',
+    nextLabel = 'Trang sau',
     onPageChange,
     class: className = ''
   }: {
@@ -16,6 +19,9 @@
     pageSize?: number;
     siblingCount?: number;
     pageLabel?: string;
+    label?: string;
+    previousLabel?: string;
+    nextLabel?: string;
     onPageChange?: (page: number) => void;
     class?: string;
   } = $props();
@@ -31,10 +37,10 @@
   const step = 'grid h-8 min-w-8 cursor-pointer place-items-center rounded-lg border border-border bg-surface px-2 hover:border-accent disabled:pointer-events-none disabled:opacity-40';
 </script>
 
-<nav aria-label="Pagination" class="flex flex-wrap items-center justify-between gap-3 text-[0.8125rem] select-none {className}">
+<nav aria-label={label} class="flex flex-wrap items-center justify-between gap-3 text-[0.8125rem] select-none {className}">
   <p class="text-ink-muted">{pageLabel} <strong class="text-ink">{page}</strong> / {totalPages}</p>
   <div class="flex items-center gap-1">
-    <button type="button" class={step} disabled={page <= 1} onclick={() => setPage(page - 1)} aria-label="Trang trước"><Icon name="chevron-left" /></button>
+    <button type="button" class={step} disabled={page <= 1} onclick={() => setPage(page - 1)} aria-label={previousLabel}><Icon name="chevron-left" /></button>
     {#each pages as entry, index (index)}
       {#if entry === null}
         <span class="grid size-8 place-items-center text-ink-muted">...</span>
@@ -49,6 +55,6 @@
         </button>
       {/if}
     {/each}
-    <button type="button" class={step} disabled={page >= totalPages} onclick={() => setPage(page + 1)} aria-label="Trang sau"><Icon name="chevron-right" /></button>
+    <button type="button" class={step} disabled={page >= totalPages} onclick={() => setPage(page + 1)} aria-label={nextLabel}><Icon name="chevron-right" /></button>
   </div>
 </nav>

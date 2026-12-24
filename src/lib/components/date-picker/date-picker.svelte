@@ -11,6 +11,8 @@
     disabled = false,
     locale = 'vi-VN',
     todayLabel = 'Hôm nay',
+    previousLabel = 'Tháng trước',
+    nextLabel = 'Tháng sau',
     onValueChange
   }: {
     value?: string;
@@ -20,6 +22,8 @@
     disabled?: boolean;
     locale?: string;
     todayLabel?: string;
+    previousLabel?: string;
+    nextLabel?: string;
     onValueChange?: (value: string) => void;
   } = $props();
 
@@ -59,9 +63,9 @@
     <Popover.Portal>
       <Popover.Content sideOffset={4} align="start" class="float-layer z-[60] w-72 p-3 outline-none">
         <div class="mb-2 flex items-center justify-between">
-          <button type="button" class="grid size-8 cursor-pointer place-items-center rounded-lg hover:bg-surface-muted" onclick={() => shift(-1)} aria-label="Tháng trước"><Icon name="chevron-left" /></button>
+          <button type="button" class="grid size-8 cursor-pointer place-items-center rounded-lg hover:bg-surface-muted" onclick={() => shift(-1)} aria-label={previousLabel}><Icon name="chevron-left" /></button>
           <span class="text-sm font-semibold capitalize">{title}</span>
-          <button type="button" class="grid size-8 cursor-pointer place-items-center rounded-lg hover:bg-surface-muted" onclick={() => shift(1)} aria-label="Tháng sau"><Icon name="chevron-right" /></button>
+          <button type="button" class="grid size-8 cursor-pointer place-items-center rounded-lg hover:bg-surface-muted" onclick={() => shift(1)} aria-label={nextLabel}><Icon name="chevron-right" /></button>
         </div>
         <div class="grid grid-cols-7 gap-0.5 text-center text-[0.8125rem]">
           {#each weekdays as weekday, index (index)}<span class="py-1 text-[0.6875rem] font-medium text-ink-muted">{weekday}</span>{/each}

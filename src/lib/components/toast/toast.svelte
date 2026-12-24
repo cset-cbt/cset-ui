@@ -5,7 +5,7 @@
   import Icon from '../icon/icon.svelte';
   import type { IconName } from '../icon/icons';
 
-  let { toast }: { toast: ToastItem } = $props();
+  let { toast, closeLabel = 'Đóng thông báo' }: { toast: ToastItem; closeLabel?: string } = $props();
 
   const looks: Record<ToastType, { icon: IconName; tone: string }> = {
     success: { icon: 'check', tone: 'text-success' },
@@ -38,7 +38,7 @@
       </button>
     {/if}
   </div>
-  <button type="button" class="cursor-pointer text-ink-muted hover:text-ink" onclick={() => dismissToast(toast.id)} aria-label="Đóng thông báo">
+  <button type="button" class="cursor-pointer text-ink-muted hover:text-ink" onclick={() => dismissToast(toast.id)} aria-label={closeLabel}>
     <Icon name="close" size={0.875} />
   </button>
   {#if toast.duration}

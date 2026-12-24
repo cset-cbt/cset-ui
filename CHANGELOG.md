@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here (Keep a Changelog format).
 
+## [0.5.1] - 2026-12-25
+
+### Fixed
+- `StatCard` renders word values in the UI face; only numbers use mono digits.
+- `SearchInput` keeps its icon centred inside stretched flex rows.
+
+### Added
+- Translatable labels: `Pagination` (`label`, `previousLabel`, `nextLabel`), `DatePicker` (`previousLabel`, `nextLabel`), `Toaster` (`label`, `closeLabel`).
+
 ## [0.5.0] - 2026-12-25
 
 ### Added
