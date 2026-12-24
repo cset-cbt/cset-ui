@@ -1,56 +1,44 @@
 <script lang="ts">
+  import type { Snippet } from 'svelte';
   import Dialog from './dialog.svelte';
   import Button from '../button.svelte';
 
-  export let open: boolean = false;
-  export let title: string = 'Xác nhận hành động';
-  export let description: string = 'Bạn có chắc chắn muốn thực hiện hành động này? Thao tác này không thể hoàn tác.';
-  export let confirmText: string = 'Xác nhận';
-  export let cancelText: string = 'Hủy bỏ';
-  export let variant: 'danger' | 'primary' = 'danger';
-  export let size: 'sm' | 'md' | 'lg' = 'md';
-  export let onConfirm: (() => void) | undefined = undefined;
-  export let onCancel: (() => void) | undefined = undefined;
+  let {
+    open = $bindable(false),
+    title = 'Xác nhận hành động',
+    description = 'Thao tác này không thể hoàn tác.',
+    confirmText = 'Xác nhận',
+    cancelText = 'Hủy bỏ',
+    variant = 'danger',
+    size = 'sm',
+    onConfirm,
+    onCancel,
+    children
+  }: {
+    open?: boolean;
+    title?: string;
+    description?: string;
+    confirmText?: string;
+    cancelText?: string;
+    variant?: 'danger' | 'primary';
+    size?: 'sm' | 'md' | 'lg';
+    onConfirm?: () => void;
+    onCancel?: () => void;
+    children?: Snippet;
+  } = $props();
 
-  function handleConfirm() {
+  function close(callback: (() => void) | undefined) {
     open = false;
-    onConfirm?.();
-  }
-
-  function handleCancel() {
-    open = false;
-    onCancel?.();
+    callback?.();
   }
 </script>
 
-<Dialog
-  bind:open
-  {title}
-  {description}
-  {size}
->
-  <div class="space-y-5 font-sans">
-    <div class="text-sm sm:text-base text-ink leading-relaxed">
-      <slot />
-    </div>
-
-    <div class="flex items-center justify-end gap-3 pt-4 border-t border-border">
-      <Button
-        type="button"
-        variant="secondary"
-        size="sm"
-        onclick={handleCancel}
-      >
-        {cancelText}
-      </Button>
-      <Button
-        type="button"
-        {variant}
-        size="sm"
-        onclick={handleConfirm}
-      >
-        {confirmText}
-      </Button>
-    </div>
-  </div>
+<Dialog bind:open {title} {description} {size} closeLabel={cancelText}>
+  {#if children}
+    <div class="text-sm leading-relaxed text-ink">{@render children()}</div>
+  {/if}
+  {#snippet footer()}
+    <Button type="button" variant="secondary" onclick={() => close(onCancel)}>{cancelText}</Button>
+    <Button type="button" {variant} onclick={() => close(onConfirm)}>{confirmText}</Button>
+  {/snippet}
 </Dialog>

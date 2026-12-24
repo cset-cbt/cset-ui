@@ -1,95 +1,59 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { Switch } from 'bits-ui';
-  import { readTheme, applyTheme, type Theme } from '../theme';
+  import { applyTheme, readTheme, switchTheme } from '../theme';
+  import Icon from './icon/icon.svelte';
 
-  let theme: Theme = 'light';
+  let { label = 'Đổi giao diện sáng / tối', class: className = '' }: { label?: string; class?: string } = $props();
 
   onMount(() => {
-    theme = readTheme();
+    if (!document.documentElement.dataset.theme) applyTheme(readTheme());
   });
 
-  function onCheckedChange(checked: boolean) {
-    theme = checked ? 'dark' : 'light';
-    applyTheme(theme);
-  }
-
-  $: label = theme === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối';
+  // The DOM attribute is the source of truth, so several toggles never disagree.
+  const toggle = () => switchTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
 </script>
 
-<Switch.Root checked={theme === 'dark'} {onCheckedChange} aria-label={label} class="theme-switch">
-  <svg
-    class="theme-switch__icon theme-switch__icon--sun"
-    width="12"
-    height="12"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    aria-hidden="true"
-  >
-    <circle cx="12" cy="12" r="4" />
-    <path
-      d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
-    />
-  </svg>
-  <svg
-    class="theme-switch__icon theme-switch__icon--moon"
-    width="12"
-    height="12"
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    aria-hidden="true"
-  >
-    <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 1020.354 15.354z" />
-  </svg>
-  <Switch.Thumb class="theme-switch__thumb" />
-</Switch.Root>
+<button type="button" class="theme-button {className}" aria-label={label} title={label} onclick={toggle}>
+  <span class="theme-button__sun"><Icon name="sun" size={1.0625} /></span>
+  <span class="theme-button__moon"><Icon name="moon" size={1.0625} /></span>
+</button>
 
 <style>
-  :global(.theme-switch) {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    width: 2.75rem;
-    height: 1.5rem;
-    border-radius: 999px;
-    border: 1px solid var(--ui-border-strong);
-    background: var(--ui-surface-muted);
-    cursor: pointer;
-    padding: 2px;
-    transition: transform 120ms ease, background-color 150ms ease, border-color 150ms ease;
-  }
-  :global(.theme-switch:active) {
-    transform: scale(0.95);
-  }
-  :global(.theme-switch__icon) {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
+  .theme-button {
+    display: inline-grid;
+    place-items: center;
+    width: var(--control-sm);
+    height: var(--control-sm);
+    border: 1px solid var(--ui-border);
+    border-radius: 0.5rem;
+    background: var(--ui-surface);
     color: var(--ui-ink-muted);
-    transition: opacity 150ms ease, color 150ms ease;
-    pointer-events: none;
+    cursor: pointer;
+    overflow: hidden;
   }
-  :global(.theme-switch__icon--sun) {
-    left: 0.35rem;
+  .theme-button:hover {
+    color: var(--ui-ink);
+    border-color: var(--ui-border-strong);
   }
-  :global(.theme-switch__icon--moon) {
-    right: 0.35rem;
+  .theme-button > span {
+    grid-area: 1 / 1;
+    display: grid;
+    transition:
+      transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 200ms ease;
   }
-  :global(.theme-switch__thumb) {
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    width: calc(1.5rem - 6px);
-    height: calc(1.5rem - 6px);
-    border-radius: 999px;
-    background: var(--ui-accent-solid);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  .theme-button__sun,
+  :global([data-theme='dark']) .theme-button__moon {
+    opacity: 1;
+    transform: rotate(0) scale(1);
   }
-  :global(.theme-switch[data-state='checked'] .theme-switch__thumb) {
-    transform: translateX(1.25rem);
+  .theme-button__moon,
+  :global([data-theme='dark']) .theme-button__sun {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.4);
+  }
+  :global([data-theme='dark']) .theme-button__moon {
+    opacity: 1;
+    transform: rotate(0) scale(1);
   }
 </style>

@@ -1,13 +1,43 @@
 <script lang="ts">
-  export let striped: boolean = false;
-  export let hoverable: boolean = true;
+  import type { Snippet } from 'svelte';
 
-  let className = '';
-  export { className as class };
+  let { striped = false, hoverable = true, class: className = '', children }: { striped?: boolean; hoverable?: boolean; class?: string; children?: Snippet } = $props();
 </script>
 
-<div class="w-full overflow-x-auto rounded-xl border border-border bg-surface shadow-xs {className}">
-  <table class="w-full text-left font-sans text-xs border-collapse {striped ? '[&_tbody_tr:nth-child(even)]:bg-surface-muted/30' : ''} {hoverable ? '[&_tbody_tr]:hover:bg-surface-muted/40 [&_tbody_tr]:transition-colors' : ''}">
-    <slot />
+<div class="surface-card w-full overflow-x-auto {className}">
+  <table class="cset-table" class:is-striped={striped} class:is-hoverable={hoverable}>
+    {@render children?.()}
   </table>
 </div>
+
+<style>
+  .cset-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.875rem;
+  }
+  .cset-table :global(th) {
+    padding: 0.75rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--ui-ink-muted);
+    background: var(--ui-surface-muted);
+    border-bottom: 1px solid var(--ui-border);
+    white-space: nowrap;
+  }
+  .cset-table :global(td) {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--ui-border);
+    vertical-align: middle;
+  }
+  .cset-table :global(tbody tr:last-child td) {
+    border-bottom: 0;
+  }
+  .is-striped :global(tbody tr:nth-child(even)) {
+    background: color-mix(in srgb, var(--ui-surface-muted) 45%, transparent);
+  }
+  .is-hoverable :global(tbody tr:hover) {
+    background: color-mix(in srgb, var(--ui-accent) 5%, transparent);
+  }
+</style>

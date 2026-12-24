@@ -8,40 +8,42 @@
 
 <script lang="ts">
   import { Tabs } from 'bits-ui';
-  export let value: string = '';
-  export let items: TabItem[] = [];
-  export let variant: 'segmented' | 'line' = 'segmented';
-  export let onValueChange: ((val: string) => void) | undefined = undefined;
+  import type { Snippet } from 'svelte';
 
-  let className = '';
-  export { className as class };
+  let {
+    value = $bindable(''),
+    items = [],
+    variant = 'segmented',
+    onValueChange,
+    class: className = '',
+    children
+  }: {
+    value?: string;
+    items?: TabItem[];
+    variant?: 'segmented' | 'line';
+    onValueChange?: (value: string) => void;
+    class?: string;
+    children?: Snippet;
+  } = $props();
 
-  function handleValueChange(val: string | undefined) {
-    if (val !== undefined) {
-      value = val;
-      onValueChange?.(val);
-    }
-  }
+  const list = { segmented: 'inline-flex gap-0.5 rounded-[0.625rem] bg-surface-muted p-0.5', line: 'flex gap-1 border-b border-border' };
+  const trigger = {
+    segmented: 'h-9 rounded-lg px-3 data-[state=active]:bg-surface data-[state=active]:text-ink data-[state=active]:shadow-card',
+    line: 'relative h-10 px-3 data-[state=active]:text-ink data-[state=active]:after:absolute data-[state=active]:after:inset-x-3 data-[state=active]:after:-bottom-px data-[state=active]:after:h-0.5 data-[state=active]:after:rounded-full data-[state=active]:after:bg-accent'
+  };
 </script>
 
-<Tabs.Root bind:value onValueChange={handleValueChange} class="w-full space-y-4 {className}">
-  <Tabs.List
-    class={variant === 'segmented'
-      ? 'inline-flex items-center gap-1 rounded-xl border border-border bg-surface-muted/60 p-1 font-mono text-xs'
-      : 'flex items-center gap-6 border-b border-border font-mono text-xs'}
-  >
+<Tabs.Root bind:value onValueChange={(next) => onValueChange?.(next)} class="w-full space-y-4 {className}">
+  <Tabs.List class="max-w-full overflow-x-auto {list[variant]}">
     {#each items as item (item.value)}
       <Tabs.Trigger
         value={item.value}
         disabled={item.disabled}
-        class={variant === 'segmented'
-          ? 'px-3 py-1.5 rounded-lg transition-all text-xs font-medium select-none cursor-pointer data-[state=active]:bg-surface data-[state=active]:text-accent data-[state=active]:font-bold data-[state=active]:shadow-xs text-ink-muted hover:text-ink disabled:opacity-40 disabled:cursor-not-allowed'
-          : 'relative py-2.5 transition-all text-xs select-none cursor-pointer data-[state=active]:text-accent data-[state=active]:font-bold text-ink-muted hover:text-ink data-[state=active]:after:absolute data-[state=active]:after:bottom-0 data-[state=active]:after:left-0 data-[state=active]:after:right-0 data-[state=active]:after:h-[2px] data-[state=active]:after:bg-accent disabled:opacity-40 disabled:cursor-not-allowed'}
+        class="cursor-pointer text-sm font-medium whitespace-nowrap text-ink-muted select-none hover:text-ink disabled:cursor-not-allowed disabled:opacity-45 {trigger[variant]}"
       >
         {item.label}
       </Tabs.Trigger>
     {/each}
   </Tabs.List>
-
-  <slot />
+  {@render children?.()}
 </Tabs.Root>

@@ -1,17 +1,19 @@
 <script lang="ts">
-  let className = '';
-  export { className as class };
+  import type { Snippet } from 'svelte';
+  import type { HTMLAttributes } from 'svelte/elements';
+
+  let {
+    class: className = '',
+    ticks = false,
+    interactive = false,
+    children,
+    ...rest
+  }: HTMLAttributes<HTMLDivElement> & { ticks?: boolean; interactive?: boolean; children?: Snippet } = $props();
 </script>
 
-<div class="card-surface corner-ticks rounded-sm border border-border bg-surface p-6 {className}">
-  <slot />
+<div
+  class="surface-card p-5 sm:p-6 {interactive ? 'surface-card--interactive' : ''} {ticks ? 'corner-ticks' : ''} {className}"
+  {...rest}
+>
+  {@render children?.()}
 </div>
-
-<style>
-  .card-surface {
-    box-shadow: 0 12px 32px -16px rgba(3, 11, 68, 0.25);
-  }
-  :global([data-theme='dark']) .card-surface {
-    box-shadow: none;
-  }
-</style>

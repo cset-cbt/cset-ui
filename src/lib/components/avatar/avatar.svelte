@@ -1,72 +1,40 @@
 <script lang="ts">
-  export let src: string | null | undefined = undefined;
-  export let name: string = '';
-  export let size: 'xs' | 'sm' | 'md' | 'lg' | 'xl' = 'md';
-  export let status: 'online' | 'busy' | 'away' | 'offline' | undefined = undefined;
+  let {
+    src,
+    name = '',
+    size = 'md',
+    status,
+    class: className = ''
+  }: {
+    src?: string | null;
+    name?: string;
+    size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+    status?: 'online' | 'busy' | 'away' | 'offline';
+    class?: string;
+  } = $props();
 
-  let className = '';
-  export { className as class };
+  let failedSrc = $state<string | null>(null);
 
-  let imageFailed = false;
-
-  $: initials = (() => {
-    if (!name) return '?';
-    const parts = name.trim().split(/\s+/);
+  const initials = $derived.by(() => {
+    const parts = name.trim().split(/\s+/).filter(Boolean);
+    if (parts.length === 0) return '?';
     if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
     return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-  })();
+  });
 
-  $: sizeStyles = (() => {
-    switch (size) {
-      case 'xs':
-        return { box: 'h-6 w-6 text-[0.6rem]', dot: 'h-1.5 w-1.5 ring-1' };
-      case 'sm':
-        return { box: 'h-8 w-8 text-xs', dot: 'h-2 w-2 ring-1.5' };
-      case 'lg':
-        return { box: 'h-12 w-12 text-sm', dot: 'h-3 w-3 ring-2' };
-      case 'xl':
-        return { box: 'h-16 w-16 text-base font-bold', dot: 'h-3.5 w-3.5 ring-2' };
-      case 'md':
-      default:
-        return { box: 'h-10 w-10 text-xs font-semibold', dot: 'h-2.5 w-2.5 ring-2' };
-    }
-  })();
-
-  $: statusBg = (() => {
-    switch (status) {
-      case 'online':
-        return 'bg-emerald-500';
-      case 'busy':
-        return 'bg-rose-500';
-      case 'away':
-        return 'bg-amber-500';
-      case 'offline':
-      default:
-        return 'bg-zinc-500';
-    }
-  })();
+  const sizes = { xs: 'size-6 text-[0.625rem]', sm: 'size-8 text-xs', md: 'size-10 text-[0.8125rem]', lg: 'size-12 text-sm', xl: 'size-16 text-lg' };
+  const statusColors = { online: 'bg-success', busy: 'bg-danger', away: 'bg-warning', offline: 'bg-ink-muted' };
 </script>
 
 <div class="relative inline-flex shrink-0 select-none {className}">
-  <div
-    class="flex items-center justify-center overflow-hidden rounded-full border border-border bg-surface-muted/80 font-mono text-ink shadow-xs {sizeStyles.box}"
-  >
-    {#if src && !imageFailed}
-      <img
-        {src}
-        alt={name || 'Avatar'}
-        class="h-full w-full object-cover"
-        on:error={() => (imageFailed = true)}
-      />
+  <div class="grid place-items-center overflow-hidden rounded-[30%] bg-accent/12 font-semibold text-accent {sizes[size]}">
+    {#if src && failedSrc !== src}
+      <img {src} alt={name} class="size-full object-cover" onerror={() => (failedSrc = src ?? null)} />
     {:else}
       <span>{initials}</span>
     {/if}
   </div>
-
   {#if status}
-    <span
-      class="absolute bottom-0 right-0 rounded-full ring-surface {statusBg} {sizeStyles.dot}"
-      aria-label="Trạng thái: {status}"
-    ></span>
+    <span class="absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full ring-2 ring-surface {statusColors[status]}" aria-label={status}></span>
   {/if}
 </div>

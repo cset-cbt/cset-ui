@@ -1,85 +1,70 @@
 <script lang="ts">
   import { Dialog } from 'bits-ui';
-  import { fade, scale } from 'svelte/transition';
-  import { cubicOut } from 'svelte/easing';
+  import type { Snippet } from 'svelte';
+  import Icon from '../icon/icon.svelte';
 
-  export let open: boolean = false;
-  export let onOpenChange: ((open: boolean) => void) | undefined = undefined;
-  export let title: string = '';
-  export let description: string = '';
-  export let size: 'sm' | 'md' | 'lg' | 'xl' | 'full' = 'md';
+  let {
+    open = $bindable(false),
+    onOpenChange,
+    title = '',
+    description = '',
+    size = 'md',
+    closeLabel = 'Đóng',
+    trigger,
+    header,
+    footer,
+    children
+  }: {
+    open?: boolean;
+    onOpenChange?: (open: boolean) => void;
+    title?: string;
+    description?: string;
+    size?: 'sm' | 'md' | 'lg' | 'xl' | 'full';
+    closeLabel?: string;
+    trigger?: Snippet;
+    header?: Snippet;
+    footer?: Snippet;
+    children?: Snippet;
+  } = $props();
 
-  $: sizeClasses = (() => {
-    switch (size) {
-      case 'sm':
-        return 'max-w-sm';
-      case 'lg':
-        return 'max-w-2xl';
-      case 'xl':
-        return 'max-w-4xl';
-      case 'full':
-        return 'max-w-[95vw] min-h-[90vh]';
-      case 'md':
-      default:
-        return 'max-w-lg';
-    }
-  })();
+  const widths = { sm: 'max-w-sm', md: 'max-w-lg', lg: 'max-w-2xl', xl: 'max-w-4xl', full: 'max-w-[95vw] min-h-[90dvh]' };
 </script>
 
 <Dialog.Root bind:open {onOpenChange}>
-  {#if $$slots.trigger}
-    <Dialog.Trigger class="outline-none">
-      <slot name="trigger" />
-    </Dialog.Trigger>
+  {#if trigger}
+    <Dialog.Trigger class="outline-none">{@render trigger()}</Dialog.Trigger>
   {/if}
 
   <Dialog.Portal>
-    <div transition:fade={{ duration: 180 }}>
-      <Dialog.Overlay class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm" />
-    </div>
-    <Dialog.Content class="fixed left-1/2 top-1/2 z-50 w-full {sizeClasses} -translate-x-1/2 -translate-y-1/2 p-4 outline-none">
-      <div
-        class="relative w-full rounded-2xl border border-border bg-surface p-6 sm:p-7 shadow-2xl backdrop-blur-xl"
-        transition:scale={{ start: 0.92, duration: 220, opacity: 0, easing: cubicOut }}
-      >
-        <!-- Header -->
-        {#if title || $$slots.header}
-          <div class="flex items-start justify-between border-b border-border pb-4 mb-4">
-            <div>
-              {#if title}
-                <Dialog.Title class="text-xl font-bold tracking-tight text-ink font-sans">
-                  {title}
-                </Dialog.Title>
-              {/if}
-              {#if description}
-                <Dialog.Description class="mt-1.5 font-sans text-sm text-ink-muted leading-relaxed">
-                  {description}
-                </Dialog.Description>
-              {/if}
-              <slot name="header" />
-            </div>
-
-            <Dialog.Close
-              class="grid h-7 w-7 place-items-center rounded text-ink-muted hover:bg-surface-muted hover:text-ink text-sm font-bold font-mono transition-colors"
-              aria-label="Đóng hộp thoại"
-            >
-              &times;
-            </Dialog.Close>
+    <Dialog.Overlay class="overlay-layer fixed inset-0 z-50" />
+    <Dialog.Content
+      class="dialog-panel surface-card fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-y-auto p-5 shadow-float outline-none sm:p-6 {widths[size]}"
+    >
+      {#if title || header}
+        <div class="mb-5 flex items-start justify-between gap-4">
+          <div class="min-w-0">
+            {#if title}
+              <Dialog.Title class="text-lg font-semibold tracking-tight text-ink sm:text-xl">{title}</Dialog.Title>
+            {/if}
+            {#if description}
+              <Dialog.Description class="mt-1 text-sm leading-relaxed text-ink-muted">{description}</Dialog.Description>
+            {/if}
+            {@render header?.()}
           </div>
-        {/if}
-
-        <!-- Body -->
-        <div class="space-y-4">
-          <slot />
+          <Dialog.Close
+            class="grid size-8 shrink-0 cursor-pointer place-items-center rounded-lg text-ink-muted hover:bg-surface-muted hover:text-ink"
+            aria-label={closeLabel}
+          >
+            <Icon name="close" />
+          </Dialog.Close>
         </div>
+      {/if}
 
-        <!-- Footer -->
-        {#if $$slots.footer}
-          <div class="mt-5 flex items-center justify-end gap-2.5 border-t border-border pt-3">
-            <slot name="footer" />
-          </div>
-        {/if}
-      </div>
+      <div class="space-y-4">{@render children?.()}</div>
+
+      {#if footer}
+        <div class="mt-6 flex items-center justify-end gap-2 border-t border-border pt-4">{@render footer()}</div>
+      {/if}
     </Dialog.Content>
   </Dialog.Portal>
 </Dialog.Root>

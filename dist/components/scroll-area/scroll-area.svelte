@@ -1,36 +1,24 @@
 <script lang="ts">
   import { ScrollArea } from 'bits-ui';
+  import type { Snippet } from 'svelte';
 
-  export let maxHeight: string = '300px';
-  export let orientation: 'vertical' | 'horizontal' | 'both' = 'vertical';
+  let {
+    maxHeight = '20rem',
+    orientation = 'vertical',
+    class: className = '',
+    children
+  }: { maxHeight?: string; orientation?: 'vertical' | 'horizontal' | 'both'; class?: string; children?: Snippet } = $props();
 
-  let className = '';
-  export { className as class };
+  const axes = $derived(orientation === 'both' ? (['vertical', 'horizontal'] as const) : [orientation]);
 </script>
 
-<ScrollArea.Root
-  class="relative overflow-hidden rounded-xl border border-border bg-surface {className}"
-  style="max-height: {maxHeight};"
->
-  <ScrollArea.Viewport class="h-full w-full rounded-[inherit] p-4" style="max-height: {maxHeight};">
-    <slot />
+<ScrollArea.Root class="surface-card relative overflow-hidden {className}" style="max-height: {maxHeight}">
+  <ScrollArea.Viewport class="size-full rounded-[inherit] p-4" style="max-height: {maxHeight}">
+    {@render children?.()}
   </ScrollArea.Viewport>
-
-  {#if orientation === 'vertical' || orientation === 'both'}
-    <ScrollArea.Scrollbar
-      orientation="vertical"
-      class="flex select-none touch-none p-0.5 bg-transparent transition-colors duration-150 ease-out hover:bg-surface-muted/50 data-[state=visible]:animate-fadeIn"
-    >
-      <ScrollArea.Thumb class="relative flex-1 rounded-full bg-border-strong/60 transition-colors hover:bg-accent" />
+  {#each axes as axis (axis)}
+    <ScrollArea.Scrollbar orientation={axis} class="flex touch-none select-none p-0.5 {axis === 'vertical' ? 'w-2.5' : 'h-2.5 flex-col'}">
+      <ScrollArea.Thumb class="relative flex-1 rounded-full bg-border-strong hover:bg-accent" />
     </ScrollArea.Scrollbar>
-  {/if}
-
-  {#if orientation === 'horizontal' || orientation === 'both'}
-    <ScrollArea.Scrollbar
-      orientation="horizontal"
-      class="flex select-none touch-none p-0.5 bg-transparent transition-colors duration-150 ease-out hover:bg-surface-muted/50 data-[state=visible]:animate-fadeIn"
-    >
-      <ScrollArea.Thumb class="relative flex-1 rounded-full bg-border-strong/60 transition-colors hover:bg-accent" />
-    </ScrollArea.Scrollbar>
-  {/if}
+  {/each}
 </ScrollArea.Root>

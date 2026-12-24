@@ -9,36 +9,39 @@
 
 <script lang="ts">
   import { Select } from 'bits-ui';
-  export let label: string = '';
-  export let items: SelectOption[] = [];
-  export let value: string = '';
-  export let placeholder: string = 'Chọn...';
-  export let name: string | undefined = undefined;
-  export let disabled: boolean = false;
-  export let required: boolean = false;
-  export let size: 'sm' | 'md' | 'field' = 'field';
-  export let onValueChange: ((val: string) => void) | undefined = undefined;
+  import Icon from './icon/icon.svelte';
 
-  let className = '';
-  export { className as class };
+  let {
+    label = '',
+    items = [],
+    value = $bindable(''),
+    placeholder = 'Chọn...',
+    name,
+    disabled = false,
+    required = false,
+    size = 'field',
+    onValueChange,
+    class: className = ''
+  }: {
+    label?: string;
+    items?: SelectOption[];
+    value?: string;
+    placeholder?: string;
+    name?: string;
+    disabled?: boolean;
+    required?: boolean;
+    size?: 'sm' | 'md' | 'field';
+    onValueChange?: (value: string) => void;
+    class?: string;
+  } = $props();
 
-  function handleValueChange(val: string | undefined) {
-    if (val !== undefined) {
-      value = val;
-      onValueChange?.(val);
-    }
-  }
-
-  $: selectedItem = items.find((i) => i.value === value);
+  const selected = $derived(items.find((item) => item.value === value));
 </script>
 
-<div class="flex flex-col relative w-full {className}">
+<div class="field relative w-full {className}">
   {#if label}
-    <span class="mono-label text-xs text-ink-muted mb-1.5 block">
-      {label}
-    </span>
+    <span class="field-label">{label}</span>
   {/if}
-
   {#if name}
     <input type="hidden" {name} {value} {required} />
   {/if}
@@ -46,57 +49,36 @@
   <Select.Root
     type="single"
     bind:value
-    {name}
     {disabled}
-    {required}
-    onValueChange={handleValueChange}
+    onValueChange={(next) => onValueChange?.(next)}
   >
-    <Select.Trigger
-      class="select-trigger {size === 'sm' ? 'select-trigger--sm' : size === 'md' ? 'select-trigger--md' : 'select-trigger--field'} w-full"
-      aria-label={placeholder}
-    >
-      <div class="flex items-center gap-2 truncate pr-2">
-        {#if selectedItem?.color}
-          <span
-            class="h-2.5 w-2.5 rounded-full shrink-0 shadow-xs"
-            style="background-color: {selectedItem.color};"
-          ></span>
+    <Select.Trigger class="select-trigger w-full {size === 'sm' ? 'select-trigger--sm' : ''}" aria-label={label || placeholder}>
+      <span class="flex min-w-0 items-center gap-2">
+        {#if selected?.color}
+          <span class="size-2 shrink-0 rounded-full" style="background-color: {selected.color}"></span>
         {/if}
-        <span class="truncate font-mono text-xs text-ink select-none">
-          {selectedItem?.label ?? placeholder}
-        </span>
-      </div>
-      <span class="select-chevron ml-1 shrink-0" aria-hidden="true">
-        <svg class="h-3.5 w-3.5 text-ink-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
+        <span class="truncate {selected ? '' : 'text-ink-muted'}">{selected?.label ?? placeholder}</span>
       </span>
+      <Icon name="chevron-down" class="text-ink-muted" />
     </Select.Trigger>
 
     <Select.Portal>
-      <Select.Content class="select-popover glass-card corner-ticks z-50 rounded-xl border border-border bg-surface/98 backdrop-blur-xl p-1 shadow-2xl min-w-[200px]">
-        <Select.Viewport class="p-1 max-h-60 overflow-y-auto space-y-0.5">
+      <Select.Content sideOffset={4} class="float-layer z-[60] min-w-[var(--bits-select-anchor-width)] p-1">
+        <Select.Viewport class="max-h-64 overflow-y-auto">
           {#each items as item (item.value)}
             <Select.Item
               value={item.value}
               label={item.label}
               disabled={item.disabled}
-              class="select-item flex items-center justify-between gap-2 rounded-lg px-3 py-2 font-mono text-xs text-ink cursor-pointer transition-colors outline-none select-none data-[highlighted]:bg-surface-muted data-[highlighted]:text-accent data-[selected]:font-bold data-[selected]:text-accent"
+              class="flex cursor-pointer items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-sm text-ink outline-none select-none data-[disabled]:opacity-45 data-[highlighted]:bg-surface-muted data-[selected]:text-accent"
             >
-              <div class="flex items-center gap-2 truncate pr-2">
+              <span class="flex min-w-0 items-center gap-2">
                 {#if item.color}
-                  <span
-                    class="h-2 w-2 rounded-full shrink-0 shadow-xs"
-                    style="background-color: {item.color};"
-                  ></span>
+                  <span class="size-2 shrink-0 rounded-full" style="background-color: {item.color}"></span>
                 {/if}
                 <span class="truncate">{item.label}</span>
-              </div>
-              {#if item.value === value}
-                <svg class="h-3.5 w-3.5 text-accent shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-              {/if}
+              </span>
+              {#if item.value === value}<Icon name="check" class="text-accent" />{/if}
             </Select.Item>
           {/each}
         </Select.Viewport>

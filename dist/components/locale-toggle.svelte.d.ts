@@ -1,22 +1,10 @@
-interface $$__sveltets_2_IsomorphicComponent<Props extends Record<string, any> = any, Events extends Record<string, any> = any, Slots extends Record<string, any> = any, Exports = {}, Bindings = string> {
-    new (options: import('svelte').ComponentConstructorOptions<Props>): import('svelte').SvelteComponent<Props, Events, Slots> & {
-        $$bindings?: Bindings;
-    } & Exports;
-    (internal: unknown, props: Props & {
-        $$events?: Events;
-        $$slots?: Slots;
-    }): Exports & {
-        $set?: any;
-        $on?: any;
-    };
-    z_$$bindings?: Bindings;
-}
-declare const LocaleToggle: $$__sveltets_2_IsomorphicComponent<{
-    value?: "vi" | "en";
-    onLocaleChange?: ((locale: "vi" | "en") => void) | undefined;
+type Locale = 'vi' | 'en';
+type $$ComponentProps = {
+    value?: Locale;
+    onLocaleChange?: (locale: Locale) => void;
+    label?: string;
     class?: string;
-}, {
-    [evt: string]: CustomEvent<any>;
-}, {}, {}, string>;
-type LocaleToggle = InstanceType<typeof LocaleToggle>;
+};
+declare const LocaleToggle: import("svelte").Component<$$ComponentProps, {}, "value">;
+type LocaleToggle = ReturnType<typeof LocaleToggle>;
 export default LocaleToggle;

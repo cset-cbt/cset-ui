@@ -11,50 +11,53 @@
 
 <script lang="ts">
   import { DropdownMenu } from 'bits-ui';
+  import type { Snippet } from 'svelte';
 
-  export let items: (MenuItem | 'separator')[] = [];
-  export let open: boolean = false;
-  export let side: 'top' | 'right' | 'bottom' | 'left' = 'bottom';
-  export let align: 'start' | 'center' | 'end' = 'end';
-  export let sideOffset: number = 4;
-
-  let className = '';
-  export { className as class };
+  let {
+    items = [],
+    open = $bindable(false),
+    side = 'bottom',
+    align = 'end',
+    sideOffset = 4,
+    class: className = '',
+    trigger,
+    children
+  }: {
+    items?: (MenuItem | 'separator')[];
+    open?: boolean;
+    side?: 'top' | 'right' | 'bottom' | 'left';
+    align?: 'start' | 'center' | 'end';
+    sideOffset?: number;
+    class?: string;
+    trigger?: Snippet;
+    children?: Snippet;
+  } = $props();
 </script>
 
 <DropdownMenu.Root bind:open>
-  <DropdownMenu.Trigger class="outline-none">
-    <slot name="trigger" />
+  <DropdownMenu.Trigger class="cursor-pointer rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-accent">
+    {@render trigger?.()}
   </DropdownMenu.Trigger>
 
   <DropdownMenu.Portal>
-    <DropdownMenu.Content
-      {side}
-      {align}
-      {sideOffset}
-      class="z-50 min-w-[180px] rounded-xl border border-border bg-surface/98 p-1.5 shadow-2xl backdrop-blur-xl outline-none ring-1 ring-border/20 {className}"
-    >
-      {#each items as item}
+    <DropdownMenu.Content {side} {align} {sideOffset} class="float-layer z-[60] min-w-48 p-1 outline-none {className}">
+      {#each items as item, index (item === 'separator' ? `separator-${index}` : item.id)}
         {#if item === 'separator'}
           <div class="my-1 h-px bg-border"></div>
         {:else}
           <DropdownMenu.Item
             disabled={item.disabled}
-            class="flex items-center justify-between rounded-lg px-2.5 py-1.5 font-mono text-xs cursor-pointer select-none outline-none transition-colors {item.danger
-              ? 'text-rose-500 hover:bg-rose-500/10'
-              : 'text-ink hover:bg-surface-muted hover:text-accent'} disabled:opacity-40 disabled:cursor-not-allowed"
             onSelect={item.onSelect}
+            class="flex cursor-pointer items-center justify-between gap-6 rounded-lg px-2.5 py-2 text-sm outline-none select-none data-[disabled]:opacity-45 data-[highlighted]:bg-surface-muted {item.danger
+              ? 'text-danger'
+              : 'text-ink'}"
           >
             <span>{item.label}</span>
-            {#if item.shortcut}
-              <span class="ml-3 font-mono text-[0.62rem] text-ink-muted">
-                {item.shortcut}
-              </span>
-            {/if}
+            {#if item.shortcut}<kbd class="font-mono text-[0.6875rem] text-ink-muted">{item.shortcut}</kbd>{/if}
           </DropdownMenu.Item>
         {/if}
       {/each}
-      <slot />
+      {@render children?.()}
     </DropdownMenu.Content>
   </DropdownMenu.Portal>
 </DropdownMenu.Root>

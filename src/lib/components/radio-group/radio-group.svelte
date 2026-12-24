@@ -10,49 +10,31 @@
 <script lang="ts">
   import { RadioGroup } from 'bits-ui';
 
-  export let value: string = '';
-  export let items: RadioItem[] = [];
-  export let name: string | undefined = undefined;
-  export let onValueChange: ((val: string) => void) | undefined = undefined;
-
-  let className = '';
-  export { className as class };
-
-  function handleChange(val: string) {
-    value = val;
-    onValueChange?.(val);
-  }
+  let {
+    value = $bindable(''),
+    items = [],
+    name,
+    onValueChange,
+    class: className = ''
+  }: { value?: string; items?: RadioItem[]; name?: string; onValueChange?: (value: string) => void; class?: string } = $props();
 </script>
 
-{#if name}
-  <input type="hidden" {name} {value} />
-{/if}
+{#if name}<input type="hidden" {name} {value} />{/if}
 
-<RadioGroup.Root bind:value onValueChange={handleChange} class="space-y-3 {className}">
+<RadioGroup.Root bind:value onValueChange={(next) => onValueChange?.(next)} class="space-y-2 {className}">
   {#each items as item (item.value)}
     <label
-      class="flex items-start gap-3 select-none cursor-pointer rounded-lg border border-border bg-surface p-3 transition-colors hover:bg-surface-muted/30 {value === item.value ? 'border-accent/80 bg-accent/5' : ''} {item.disabled ? 'cursor-not-allowed opacity-50' : ''}"
+      class="flex cursor-pointer items-start gap-3 rounded-[0.625rem] border p-3 select-none {value === item.value
+        ? 'border-accent bg-accent/6'
+        : 'border-border bg-surface hover:border-border-strong'} {item.disabled ? 'cursor-not-allowed opacity-50' : ''}"
     >
-      <RadioGroup.Item
-        value={item.value}
-        disabled={item.disabled}
-        class="mt-0.5 aspect-square h-4 w-4 rounded-full border border-border bg-surface flex items-center justify-center text-accent ring-offset-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 data-[state=checked]:border-accent"
-      >
-        {#if value === item.value}
-          <div class="h-2 w-2 rounded-full bg-accent"></div>
-        {/if}
+      <RadioGroup.Item value={item.value} disabled={item.disabled} class="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full border border-border-strong data-[state=checked]:border-accent">
+        {#if value === item.value}<span class="size-2 rounded-full bg-accent"></span>{/if}
       </RadioGroup.Item>
-
-      <div class="flex flex-col">
-        <span class="font-sans text-xs font-semibold text-ink leading-tight">
-          {item.label}
-        </span>
-        {#if item.description}
-          <span class="font-sans text-[0.72rem] text-ink-muted leading-relaxed mt-0.5">
-            {item.description}
-          </span>
-        {/if}
-      </div>
+      <span>
+        <span class="block text-sm font-medium text-ink">{item.label}</span>
+        {#if item.description}<span class="block text-[0.8125rem] leading-relaxed text-ink-muted">{item.description}</span>{/if}
+      </span>
     </label>
   {/each}
 </RadioGroup.Root>

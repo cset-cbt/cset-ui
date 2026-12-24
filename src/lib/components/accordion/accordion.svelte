@@ -10,42 +10,35 @@
 <script lang="ts">
   import { Accordion } from 'bits-ui';
   import { slide } from 'svelte/transition';
-  import { cubicOut } from 'svelte/easing';
+  import type { Snippet } from 'svelte';
+  import Icon from '../icon/icon.svelte';
 
-  export let items: AccordionItem[] = [];
-  export let value: string = '';
-
-  let className = '';
-  export { className as class };
+  let {
+    items = [],
+    value = $bindable(''),
+    class: className = '',
+    content
+  }: { items?: AccordionItem[]; value?: string; class?: string; content?: Snippet<[AccordionItem]> } = $props();
 </script>
 
-<Accordion.Root
-  type="single"
-  bind:value
-  class="w-full divide-y divide-border rounded-xl border border-border bg-surface overflow-hidden shadow-xs {className}"
->
+<Accordion.Root type="single" bind:value class="surface-card w-full divide-y divide-border overflow-hidden {className}">
   {#each items as item (item.value)}
-    <Accordion.Item value={item.value} disabled={item.disabled} class="group">
+    <Accordion.Item value={item.value} disabled={item.disabled}>
       <Accordion.Header>
-        <Accordion.Trigger
-          class="flex w-full items-center justify-between p-4 text-left font-sans text-xs font-semibold text-ink hover:text-accent transition-colors select-none cursor-pointer outline-none focus-visible:bg-surface-muted/50"
-        >
+        <Accordion.Trigger class="group flex w-full cursor-pointer items-center justify-between gap-3 p-4 text-left text-sm font-medium text-ink hover:bg-surface-muted/50">
           <span>{item.title}</span>
-          <span class="ml-2 shrink-0 text-ink-muted transition-transform duration-200 group-data-[state=open]:rotate-180 group-data-[state=open]:text-accent">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
-          </span>
+          <Icon name="chevron-down" class="text-ink-muted transition-transform duration-200 group-data-[state=open]:rotate-180" />
         </Accordion.Trigger>
       </Accordion.Header>
-
-      <Accordion.Content class="overflow-hidden data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up">
-        <div class="px-4 pb-4 font-sans text-xs text-ink-muted leading-relaxed">
-          {#if item.content}
-            <p>{item.content}</p>
+      <Accordion.Content forceMount>
+        {#snippet child({ props, open })}
+          {#if open}
+            <div {...props} transition:slide={{ duration: 180 }} class="px-4 pb-4 text-sm leading-relaxed text-ink-muted">
+              {#if item.content}<p>{item.content}</p>{/if}
+              {@render content?.(item)}
+            </div>
           {/if}
-          <slot name="content" {item} />
-        </div>
+        {/snippet}
       </Accordion.Content>
     </Accordion.Item>
   {/each}

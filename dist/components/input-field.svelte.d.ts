@@ -1,23 +1,13 @@
-interface $$__sveltets_2_IsomorphicComponent<Props extends Record<string, any> = any, Events extends Record<string, any> = any, Slots extends Record<string, any> = any, Exports = {}, Bindings = string> {
-    new (options: import('svelte').ComponentConstructorOptions<Props>): import('svelte').SvelteComponent<Props, Events, Slots> & {
-        $$bindings?: Bindings;
-    } & Exports;
-    (internal: unknown, props: Props & {
-        $$events?: Events;
-        $$slots?: Slots;
-    }): Exports & {
-        $set?: any;
-        $on?: any;
-    };
-    z_$$bindings?: Bindings;
-}
-declare const InputField: $$__sveltets_2_IsomorphicComponent<{
-    [x: string]: any;
+import type { HTMLInputAttributes, HTMLTextareaAttributes } from 'svelte/elements';
+type Props = {
     label: string;
-    id?: string | undefined;
-    multiline?: boolean | undefined;
-}, {
-    [evt: string]: CustomEvent<any>;
-}, {}, {}, string>;
-type InputField = InstanceType<typeof InputField>;
+    value?: string | number | null;
+    multiline?: boolean;
+    hint?: string;
+    error?: string;
+    id?: string;
+    class?: string;
+} & Omit<HTMLInputAttributes, 'value' | 'class' | 'id'> & Omit<HTMLTextareaAttributes, 'value' | 'class' | 'id'>;
+declare const InputField: import("svelte").Component<Props, {}, "value">;
+type InputField = ReturnType<typeof InputField>;
 export default InputField;

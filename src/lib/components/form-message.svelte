@@ -1,17 +1,16 @@
 <script lang="ts">
-  export let variant: 'success' | 'error' = 'error';
+  import type { Snippet } from 'svelte';
+  import Icon from './icon/icon.svelte';
+
+  let { variant = 'error', children }: { variant?: 'success' | 'error'; children?: Snippet } = $props();
 </script>
 
-{#if variant === 'error'}
-  <p class="text-sm text-danger" role="alert">
-    <span aria-hidden="true">!</span>
-    <slot />
-  </p>
-{:else}
-  <p class="text-sm text-success inline-flex items-center gap-1.5">
-    <svg class="h-3.5 w-3.5 stroke-current fill-none shrink-0" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <polyline points="20 6 9 17 4 12"></polyline>
-    </svg>
-    <slot />
-  </p>
-{/if}
+<p
+  class="flex items-start gap-2 rounded-lg border px-3 py-2 text-sm {variant === 'error'
+    ? 'border-danger/30 bg-danger/8 text-danger'
+    : 'border-success/30 bg-success/8 text-success'}"
+  role={variant === 'error' ? 'alert' : 'status'}
+>
+  <Icon name={variant === 'error' ? 'alert' : 'check'} class="mt-0.5" />
+  <span>{@render children?.()}</span>
+</p>

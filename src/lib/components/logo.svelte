@@ -1,7 +1,5 @@
 <script lang="ts">
-  export let size = 1.75;
-  let className = '';
-  export { className as class };
+  let { size = 1.75, class: className = '' }: { size?: number; class?: string } = $props();
 </script>
 
 <svg

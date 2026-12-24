@@ -1,7 +1,7 @@
 <script lang="ts">
   import { Dialog } from 'bits-ui';
-  import { fade, fly } from 'svelte/transition';
-  import { cubicOut } from 'svelte/easing';
+  import type { Snippet } from 'svelte';
+  import Icon from '../icon/icon.svelte';
 
   export let open: boolean = false;
   export let onOpenChange: ((open: boolean) => void) | undefined = undefined;
@@ -37,10 +37,8 @@
 </script>
 
 <Dialog.Root bind:open {onOpenChange}>
-  {#if $$slots.trigger}
-    <Dialog.Trigger class="outline-none">
-      <slot name="trigger" />
-    </Dialog.Trigger>
+  {#if trigger}
+    <Dialog.Trigger class="outline-none">{@render trigger()}</Dialog.Trigger>
   {/if}
 
   <Dialog.Portal>
@@ -80,14 +78,22 @@
           <div class="space-y-4">
             <slot />
           </div>
+          <Dialog.Close
+            class="grid size-8 shrink-0 cursor-pointer place-items-center rounded-lg text-ink-muted hover:bg-surface-muted hover:text-ink"
+            aria-label={closeLabel}
+          >
+            <Icon name="close" />
+          </Dialog.Close>
         </div>
+      {/if}
 
-        {#if $$slots.footer}
-          <div class="mt-6 flex items-center justify-end gap-2.5 border-t border-border pt-4">
-            <slot name="footer" />
-          </div>
-        {/if}
-      </div>
+      <div class="flex-1 space-y-4 px-5 py-5 sm:px-6">{@render children?.()}</div>
+
+      {#if footer}
+        <div class="sticky bottom-0 flex items-center justify-end gap-2 border-t border-border bg-surface px-5 py-4 sm:px-6">
+          {@render footer()}
+        </div>
+      {/if}
     </Dialog.Content>
   </Dialog.Portal>
 </Dialog.Root>

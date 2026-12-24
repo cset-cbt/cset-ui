@@ -1,0 +1,128 @@
+<script lang="ts">
+  import type { Snippet } from 'svelte';
+  import { fly } from 'svelte/transition';
+  import { cubicOut } from 'svelte/easing';
+  import Logo from '../logo.svelte';
+  import Sheet from '../sheet/sheet.svelte';
+  import Icon from '../icon/icon.svelte';
+  import Avatar from '../avatar/avatar.svelte';
+  import CommandPalette from '../command/command-palette.svelte';
+  import SidebarNav from './sidebar-nav.svelte';
+  import { activeHref, type NavGroup } from './nav-types';
+
+  let {
+    product,
+    groups,
+    pathname,
+    user,
+    labels,
+    logoutAction,
+    onNavigate,
+    actions,
+    children
+  }: {
+    product: string;
+    groups: NavGroup[];
+    pathname: string;
+    user?: { name: string; detail?: string; avatarUrl?: string | null; href?: string };
+    labels: { search: string; menu: string; logout: string; empty: string; skip: string };
+    logoutAction?: string;
+    /** Called by the command palette so the app can use its router. */
+    onNavigate: (href: string) => void;
+    actions?: Snippet;
+    children: Snippet;
+  } = $props();
+
+  let menuOpen = $state(false);
+  let paletteOpen = $state(false);
+
+  const items = $derived(groups.flatMap((group) => group.items.map((item) => ({ ...item, group: group.label }))));
+  const current = $derived(items.find((item) => item.href === activeHref(items, pathname)));
+  const commands = $derived(
+    groups.map((group) => ({
+      title: group.label,
+      items: group.items.map((item) => ({ id: item.href, label: item.label, onSelect: () => onNavigate(item.href) }))
+    }))
+  );
+</script>
+
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[90] focus:rounded-lg focus:bg-surface focus:px-3 focus:py-2">{labels.skip}</a>
+
+{#snippet sidebar(close: () => void)}
+  <button
+    type="button"
+    class="mb-4 flex h-9 w-full cursor-pointer items-center gap-2 rounded-lg border border-border bg-surface-muted/60 px-3 text-[0.8125rem] text-ink-muted hover:border-border-strong hover:text-ink"
+    onclick={() => {
+      close();
+      paletteOpen = true;
+    }}
+  >
+    <Icon name="search" />
+    <span class="truncate">{labels.search}</span>
+    <kbd class="ml-auto font-mono text-[0.625rem]">Ctrl K</kbd>
+  </button>
+  <div class="min-h-0 flex-1 overflow-y-auto pb-4">
+    <SidebarNav {groups} {pathname} onNavigate={close} />
+  </div>
+  {#if user}
+    <div class="flex items-center gap-3 border-t border-border pt-3">
+      <a href={user.href ?? '#'} class="flex min-w-0 flex-1 items-center gap-3 rounded-lg no-underline">
+        <Avatar name={user.name} src={user.avatarUrl} size="sm" />
+        <span class="min-w-0">
+          <span class="block truncate text-[0.8125rem] font-semibold text-ink">{user.name}</span>
+          {#if user.detail}<span class="block truncate text-xs text-ink-muted">{user.detail}</span>{/if}
+        </span>
+      </a>
+      {#if logoutAction}
+        <form method="post" action={logoutAction}>
+          <button type="submit" class="grid size-8 cursor-pointer place-items-center rounded-lg text-ink-muted hover:bg-surface-muted hover:text-danger" aria-label={labels.logout} title={labels.logout}>
+            <Icon name="logout" />
+          </button>
+        </form>
+      {/if}
+    </div>
+  {/if}
+{/snippet}
+
+<div class="min-h-dvh lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
+  <aside class="sticky top-0 hidden h-dvh flex-col border-r border-border bg-surface px-3 pt-4 pb-3 lg:flex">
+    <a href="/" class="mb-4 flex items-center gap-2.5 px-2 no-underline">
+      <Logo size={1.35} />
+      <span class="border-l border-border-strong pl-2.5 font-mono text-xs text-ink-muted">{product}</span>
+    </a>
+    {@render sidebar(() => {})}
+  </aside>
+
+  <div class="flex min-w-0 flex-col">
+    <header class="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-border bg-bg/85 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+      <button type="button" class="grid size-9 cursor-pointer place-items-center rounded-lg border border-border bg-surface lg:hidden" onclick={() => (menuOpen = true)} aria-label={labels.menu}>
+        <Icon name="menu" />
+      </button>
+      <a href="/" class="no-underline lg:hidden" aria-label={product}><Logo size={1.15} /></a>
+      <p class="hidden min-w-0 items-center gap-1.5 text-[0.8125rem] text-ink-muted sm:flex">
+        {#if current}
+          <span class="truncate">{current.group}</span>
+          <Icon name="chevron-right" size={0.875} class="opacity-50" />
+          <span class="truncate font-medium text-ink">{current.label}</span>
+        {/if}
+      </p>
+      <div class="ml-auto flex items-center gap-2">{@render actions?.()}</div>
+    </header>
+
+    <main id="content" class="min-w-0 flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      {#key pathname}
+        <div class="mx-auto w-full max-w-[90rem]" in:fly={{ y: 8, duration: 220, easing: cubicOut }}>
+          {@render children()}
+        </div>
+      {/key}
+    </main>
+  </div>
+</div>
+
+<Sheet bind:open={menuOpen} side="left" size="sm" title={product}>
+  <div class="flex h-[calc(100dvh-7rem)] flex-col">
+    {@render sidebar(() => (menuOpen = false))}
+  </div>
+</Sheet>
+
+<CommandPalette bind:open={paletteOpen} groups={commands} placeholder={labels.search} emptyText={labels.empty} />

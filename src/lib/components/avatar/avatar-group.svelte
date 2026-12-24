@@ -1,18 +1,13 @@
 <script lang="ts">
-  export const max: number = 4;
-  export let overflowCount: number = 0;
+  import type { Snippet } from 'svelte';
 
-  let className = '';
-  export { className as class };
+  let { overflowCount = 0, class: className = '', children }: { overflowCount?: number; class?: string; children?: Snippet } = $props();
 </script>
 
-<div class="flex items-center -space-x-2.5 overflow-hidden p-0.5 {className}">
-  <slot />
-
+<div class="flex items-center -space-x-2 p-0.5 {className}">
+  {@render children?.()}
   {#if overflowCount > 0}
-    <div
-      class="relative z-10 flex h-8 w-8 items-center justify-center rounded-full border-2 border-surface bg-surface-muted font-mono text-[0.65rem] font-bold text-ink shadow-xs select-none"
-    >
+    <div class="relative z-10 grid size-8 place-items-center rounded-[30%] bg-surface-muted text-[0.6875rem] font-semibold text-ink ring-2 ring-surface">
       +{overflowCount}
     </div>
   {/if}
