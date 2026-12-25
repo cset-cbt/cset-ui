@@ -103,6 +103,10 @@
     cursor: not-allowed;
     opacity: 0.5;
   }
+  /* Centres the first line of the label on the switch (same height as above). */
+  .ui-switch-text {
+    padding-top: calc((1.625rem - 1lh) / 2);
+  }
   .ui-switch-knob {
     position: absolute;
     top: 0.1875rem;

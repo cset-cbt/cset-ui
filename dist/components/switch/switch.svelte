@@ -38,7 +38,7 @@
     </Switch.Thumb>
   </Switch.Root>
   {#if label || description}
-    <div>
+    <div class="ui-switch-text text-sm">
       {#if label}<p class="text-sm font-medium text-ink">{label}</p>{/if}
       {#if description}<p id={descriptionId} class="text-[0.8125rem] leading-relaxed text-ink-muted">{description}</p>{/if}
     </div>

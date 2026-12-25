@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here (Keep a Changelog format).
 
+## 0.12.1
+
+- Fixed: the first line of a `Switch` label sat above the centre of the switch.
+
 ## 0.12.0
 
 - Changed: `Button` has cut corners at top left and bottom right, mono capitals and a slanted wipe on hover. Data shown inside a button needs `font-sans tracking-normal normal-case`.
