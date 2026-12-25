@@ -25,19 +25,14 @@
     ...rest
   }: Props = $props();
 
-  const variants = {
-    primary: 'bg-accent-solid text-on-accent-solid border-transparent hover:brightness-110',
-    secondary: 'bg-surface text-ink border-border-strong hover:bg-surface-muted',
-    ghost: 'bg-transparent text-ink-muted border-transparent hover:bg-surface-muted hover:text-ink',
-    danger: 'bg-danger/12 text-danger border-transparent hover:bg-danger/20'
-  };
   const sizes = {
-    sm: 'h-(--control-sm) px-2.5 text-xs',
-    md: 'h-(--control-md) px-3 text-sm',
-    lg: 'h-(--control-lg) px-4 text-sm'
+    sm: 'h-(--control-sm) px-3 text-[0.6875rem]',
+    md: 'h-(--control-md) px-4 text-xs',
+    lg: 'h-(--control-lg) px-5 text-[0.8125rem]'
   };
+  // The look (cut corners, wipe, frame) lives in controls.css.
   const classes = $derived(
-    `inline-flex shrink-0 items-center justify-center gap-1.5 rounded-control border font-medium whitespace-nowrap select-none cursor-pointer motion-safe:active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 ${variants[variant]} ${sizes[size]} ${className}`
+    `ui-btn ui-btn-${variant} ui-btn-${size} inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap select-none cursor-pointer motion-safe:active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 ${sizes[size]} ${className}`
   );
 </script>
 

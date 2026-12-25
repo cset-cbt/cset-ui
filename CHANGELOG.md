@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here (Keep a Changelog format).
 
+## 0.12.0
+
+- Changed: `Button` has cut corners at top left and bottom right, mono capitals and a slanted wipe on hover. Data shown inside a button needs `font-sans tracking-normal normal-case`.
+- Changed: `Switch` floods with colour from the knob and draws a tick.
+- Changed: Geist Mono ships as a variable font, so bold mono text is no longer synthesised.
+- Added: `controls.css`, imported by `styles.css`.
+- Added: an agent skill in `skills/cset-ui`: `SKILL.md` with setup, theme tokens, hard rules and a component index, plus recipes for forms, dialogs, toasts and the app shell. Install with `npx skills add cset-cbt/cset-ui`. The package ships the folder.
+- Fixed: the README's `app.html` theme script falls back to the device setting, as `readTheme()` does, instead of light.
+- Removed: the README links to `llms.txt` and `llms-full.txt`, which the docs site no longer serves.
+
 ## 0.11.3
 
 The v0.11.2 tag missed the built files for this fix; use v0.11.3.

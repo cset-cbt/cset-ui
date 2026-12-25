@@ -4,7 +4,7 @@
 
 `cset-ui` is the shared design system for CSET web apps (`mycset`, `cset-auth`, `cset-web`, `cset-ui-docs`). It provides accessible components, design tokens and a light and dark theme system. The look is the club's Blueprint identity: self-hosted Geist type, hairline borders, corner ticks and a faint grid.
 
-Live docs: [cset-ui-docs](https://cset-ui-docs.cset-software.workers.dev). LLM index: [`/llms.txt`](https://cset-ui-docs.cset-software.workers.dev/llms.txt), full reference: [`/llms-full.txt`](https://cset-ui-docs.cset-software.workers.dev/llms-full.txt).
+Live docs: [cset-ui-docs](https://cset-ui-docs.cset-software.workers.dev). Coding agents: see the [agent setup page](https://cset-ui-docs.cset-software.workers.dev/docs/agent-setup) and the [agent skill](#agent-skill).
 
 ---
 
@@ -13,7 +13,7 @@ Live docs: [cset-ui-docs](https://cset-ui-docs.cset-software.workers.dev). LLM i
 The package is installed from the GitHub tag. Use bun.
 
 ```bash
-bun add github:cset-cbt/cset-ui#v0.11.3
+bun add github:cset-cbt/cset-ui#v0.12.0
 ```
 
 ### Peer dependencies
@@ -45,13 +45,18 @@ cset-ui's classes sit in Tailwind's `components` layer, so your utilities (`roun
 
 ### 2. Theme before first paint
 
-Add this to the `<head>` of `src/app.html`. It applies the saved choice before the page paints and falls back to light, the club default, never the OS setting:
+Add this to the `<head>` of `src/app.html`. It applies the saved choice before the page paints. Without one it follows the device setting, the same rule `readTheme()` uses:
 
 ```html
 <script>
-  try {
-    document.documentElement.dataset.theme = localStorage.getItem('cset-theme') === 'dark' ? 'dark' : 'light';
-  } catch (e) {}
+  {
+    let theme = null;
+    try {
+      theme = localStorage.getItem('cset-theme');
+    } catch (e) {}
+    if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = theme;
+  }
 </script>
 ```
 
@@ -254,6 +259,16 @@ Copy-ready examples for every component are in the docs.
 
 ---
 
+## Agent skill
+
+`skills/cset-ui/` is an agent skill: when to use the library, setup, theme tokens, hard rules, a component index and short recipes for forms, dialogs, toasts and the app shell. It points agents at the installed source for props, so it does not repeat the API. Install it into the coding agents on your machine with the [skills CLI](https://github.com/vercel-labs/skills):
+
+```bash
+npx skills add cset-cbt/cset-ui
+```
+
+After `bun add`, the same files are in `node_modules/cset-ui/skills/cset-ui/`.
+
 ## Development
 
 ```bash
@@ -270,7 +285,7 @@ Apps pin a git tag, so a release is a commit plus a tag. `dist/` and the root `s
 
 1. Update `version` in `package.json` and add a `## [x.y.z]` entry to `CHANGELOG.md` (Keep a Changelog format).
 2. Run `bun run check` and `bun run package`. Both must pass.
-3. Commit `src/`, `dist/`, `styles.css`, `package.json`, `CHANGELOG.md` and `README.md` as `chore: release x.y.z`.
+3. Commit `src/`, `skills/`, `dist/`, `styles.css`, `package.json`, `CHANGELOG.md` and `README.md` as `chore: release x.y.z`.
 4. Tag and push: `git tag vx.y.z && git push origin main vx.y.z`.
 5. Update the pinned tag in each consuming app (`bun add github:cset-cbt/cset-ui#vx.y.z`) and in `cset-ui-docs`.
 

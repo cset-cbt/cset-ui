@@ -31,9 +31,11 @@
     onCheckedChange={(next) => onCheckedChange?.(next)}
     aria-label={label || undefined}
     aria-describedby={description ? descriptionId : undefined}
-    class="inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-border-strong p-0.5 data-[state=checked]:bg-accent-solid disabled:cursor-not-allowed disabled:opacity-50"
+    class="ui-switch"
   >
-    <Switch.Thumb class="size-5 rounded-full bg-white shadow-sm transition-transform duration-200 data-[state=checked]:translate-x-5" />
+    <Switch.Thumb class="ui-switch-knob block">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.3l2.7 2.7L12 5.6" /></svg>
+    </Switch.Thumb>
   </Switch.Root>
   {#if label || description}
     <div>

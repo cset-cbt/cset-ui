@@ -7,6 +7,8 @@
    Component classes sit in `components`, below `utilities`, so a Tailwind class
    on the same element (rounded-none, bg-bg, shadow-float) always wins. */
 
+@import './controls.css';
+
 @font-face {
   font-family: 'Geist';
   src: url('./fonts/geist-variable.woff2') format('woff2-variations');
@@ -16,8 +18,8 @@
 }
 @font-face {
   font-family: 'Geist Mono';
-  src: url('./fonts/geist-mono-regular.woff2') format('woff2');
-  font-weight: 400;
+  src: url('./fonts/geist-mono-variable.woff2') format('woff2-variations');
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
@@ -78,6 +80,12 @@
   --ui-success: #0b6b4c;
   --ui-warning: #86500a;
   --ui-focus: var(--brand-pcb);
+  --ui-button: var(--brand-pcb);
+  --ui-on-button: var(--brand-white);
+  --ui-button-wipe: var(--brand-primary);
+  --ui-button-ink: #053b78;
+  --ui-switch-on: var(--brand-pcb);
+  --ui-switch-off: #d6d8df;
   --ui-logo: #000000;
   --ui-grid-line: rgb(27 28 31 / 0.05);
   --ui-shadow: 0 0 0 0 transparent;
@@ -102,6 +110,12 @@
   --ui-success: #4cb782;
   --ui-warning: #e2b340;
   --ui-focus: #6ea8f7;
+  --ui-button: #43c8ff;
+  --ui-on-button: #021225;
+  --ui-button-wipe: #e6f9ff;
+  --ui-button-ink: #bdeaff;
+  --ui-switch-on: #2a9fe0;
+  --ui-switch-off: #2a2d33;
   --ui-logo: #ffffff;
   --ui-grid-line: rgb(255 255 255 / 0.04);
   --ui-shadow: 0 0 0 0 transparent;
