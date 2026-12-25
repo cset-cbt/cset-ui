@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { setContext } from 'svelte';
   import type { Snippet } from 'svelte';
   import { fly } from 'svelte/transition';
   import { cubicOut } from 'svelte/easing';
@@ -11,6 +12,9 @@
   import SidebarNav from './sidebar-nav.svelte';
   import { activeHref, type NavGroup } from './nav-types';
   import { uiLocale, uiText } from '../../i18n';
+
+  // Page headers inside an app shell use the compact size.
+  setContext('cset-app-shell', true);
 
   let {
     product,
