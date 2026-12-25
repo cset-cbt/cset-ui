@@ -70,6 +70,12 @@
   };
 </script>
 
+{#snippet hidden()}
+  {#each Object.entries(fields) as [name, value] (name)}
+    <input type="hidden" {name} {value} />
+  {/each}
+{/snippet}
+
 <Dialog
   bind:open
   title={title ?? text.confirmTitle}
@@ -82,17 +88,20 @@
     if (!next) onCancel?.();
   }}
 >
-  {#if action}
+  <!-- With body content the form wraps it, so its fields are posted too. Without any, the form
+       sits in the footer and the body stays empty and takes no space. -->
+  {#if action && children}
     <form id={formId} method="post" {action} class="contents" use:enhance={submit}>
-      {#each Object.entries(fields) as [name, value] (name)}
-        <input type="hidden" {name} {value} />
-      {/each}
-      {#if children}<div class="text-sm leading-relaxed text-ink">{@render children()}</div>{/if}
+      {@render hidden()}
+      <div class="text-sm leading-relaxed text-ink">{@render children()}</div>
     </form>
   {:else if children}
     <div class="text-sm leading-relaxed text-ink">{@render children()}</div>
   {/if}
   {#snippet footer()}
+    {#if action && !children}
+      <form id={formId} method="post" {action} class="hidden" use:enhance={submit}>{@render hidden()}</form>
+    {/if}
     <Button type="button" variant="secondary" disabled={pending} onclick={() => close(onCancel)}>{cancelText ?? text.cancel}</Button>
     {#if action}
       <Button type="submit" form={formId} {variant} loading={pending}>{confirmText ?? text.confirm}</Button>

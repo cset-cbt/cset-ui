@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here (Keep a Changelog format).
 
+## 0.13.1
+
+- Changed: the task state icons are a dashed ring, a pie that fills and a tick.
+- Fixed: `DropdownMenu` items with `checked` are announced as selected.
+- Fixed: `ConfirmDialog` without body content no longer leaves a blank band above its buttons.
+
 ## 0.13.0
 
 - Added: `DropdownMenu` items take `icon`, `iconClass`, `checked`, `href`, `external` and `download`.

@@ -83,8 +83,18 @@
               {/snippet}
             </DropdownMenu.Item>
           {:else}
-            <DropdownMenu.Item disabled={item.disabled} onSelect={item.onSelect} class={itemClass}>
-              {@render body()}
+            <DropdownMenu.Item disabled={item.disabled} onSelect={item.onSelect}>
+              {#snippet child({ props })}
+                <!-- Items that carry `checked` are choices, so screen readers hear which one is set. -->
+                <div
+                  {...props}
+                  class={itemClass}
+                  role={item.checked === undefined ? 'menuitem' : 'menuitemradio'}
+                  aria-checked={item.checked}
+                >
+                  {@render body()}
+                </div>
+              {/snippet}
             </DropdownMenu.Item>
           {/if}
         {/if}

@@ -82,7 +82,7 @@
       </div>
 
       <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5">
-        <div class="space-y-4 pt-1 pb-5">{@render children?.()}</div>
+        <div class="space-y-4 pt-1 pb-5 empty:hidden">{@render children?.()}</div>
       </div>
 
       {#if footer}
