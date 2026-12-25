@@ -58,7 +58,7 @@
   class:behind
   class:flung={drag.flung}
   data-type={toast.type}
-  style="translate: {drag.x}px 0; {clamp === null ? '' : `height: ${clamp}px`}"
+  style="translate: {drag.x}px 0; {height > 0 ? `height: ${clamp ?? height + 2}px` : ''}"
   role={toast.type === 'error' ? 'alert' : 'status'}
   onpointerdown={drag.down}
   onpointermove={drag.move}

@@ -2,7 +2,9 @@
 
 All notable changes to this project are documented here (Keep a Changelog format).
 
-## 0.11.2
+## 0.11.3
+
+The v0.11.2 tag missed the built files for this fix; use v0.11.3.
 
 - Fixed: cards behind the front toast were clipped for a moment while the stack closed.
 
