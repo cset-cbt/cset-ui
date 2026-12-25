@@ -482,13 +482,6 @@
     animation: cset-slide-bottom 190ms ease-in reverse forwards;
   }
 
-  .toast-card {
-    background: var(--ui-surface);
-  }
-  [data-theme='dark'] .toast-card {
-    background: #1b1c1f;
-  }
-
   /* Theme change: stepped left-to-right wipe (see theme.ts). */
   html[data-theme-wipe]::view-transition-old(root) {
     animation: none;

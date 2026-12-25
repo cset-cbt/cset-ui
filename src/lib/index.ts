@@ -14,7 +14,16 @@ export { ICON_PATHS, type IconName } from './components/icon/icons';
 export { default as Select, type SelectOption } from './components/select.svelte';
 export { default as Toast } from './components/toast/toast.svelte';
 export { default as Toaster } from './components/toast/toaster.svelte';
-export { toast, toasts, dismissToast, type ToastItem, type ToastType, type ToastAction, type ToastOptions } from './components/toast/toast-store';
+export {
+  toast,
+  toasts,
+  dismissToast,
+  type ToastItem,
+  type ToastType,
+  type ToastAction,
+  type ToastOptions,
+  type ToastPromiseMessages
+} from './components/toast/toast-store';
 export { default as Dialog } from './components/dialog/dialog.svelte';
 export { default as ConfirmDialog } from './components/dialog/confirm-dialog.svelte';
 export { default as Popover } from './components/popover/popover.svelte';
