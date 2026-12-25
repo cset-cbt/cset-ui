@@ -28,6 +28,8 @@
 {/if}
 
 <style>
+  @layer theme, base, components, utilities;
+
   @layer components {
     .skeleton {
       background: linear-gradient(100deg, var(--ui-surface-muted) 40%, var(--ui-border) 50%, var(--ui-surface-muted) 60%);

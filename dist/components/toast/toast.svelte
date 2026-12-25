@@ -51,6 +51,8 @@
 </div>
 
 <style>
+  @layer theme, base, components, utilities;
+
   @layer components {
     .toast-timer {
       position: absolute;

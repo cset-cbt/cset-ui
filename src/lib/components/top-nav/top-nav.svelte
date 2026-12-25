@@ -92,6 +92,8 @@
 </header>
 
 <style>
+  @layer theme, base, components, utilities;
+
   @layer components {
     .top-nav-line {
       position: absolute;

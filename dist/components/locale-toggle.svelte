@@ -24,6 +24,8 @@
 </div>
 
 <style>
+  @layer theme, base, components, utilities;
+
   @layer components {
     .locale {
       position: relative;

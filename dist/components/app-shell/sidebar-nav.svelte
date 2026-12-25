@@ -49,6 +49,8 @@
 </nav>
 
 <style>
+  @layer theme, base, components, utilities;
+
   @layer components {
     .nav-marker {
       position: absolute;

@@ -17,6 +17,8 @@
 </div>
 
 <style>
+  @layer theme, base, components, utilities;
+
   @layer components {
     .cset-table {
       width: 100%;

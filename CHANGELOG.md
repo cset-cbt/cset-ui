@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here (Keep a Changelog format).
 
+## 0.7.1
+
+- Fixed: in production builds a component stylesheet could load before the app's Tailwind CSS, which declared `components` as the lowest cascade layer and let preflight erase borders and backgrounds of cards, selects and fields. Every component style now declares the full layer order first.
+
 ## [0.7.0] - 2026-12-25
 
 ### Added

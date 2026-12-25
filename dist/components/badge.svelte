@@ -48,6 +48,8 @@
 </span>
 
 <style>
+  @layer theme, base, components, utilities;
+
   @layer components {
     .badge {
       border-radius: 0.375rem;

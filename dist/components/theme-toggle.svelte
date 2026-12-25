@@ -22,6 +22,8 @@
 </button>
 
 <style>
+  @layer theme, base, components, utilities;
+
   @layer components {
     .theme-button {
       display: inline-grid;
