@@ -1,8 +1,13 @@
 <script module lang="ts">
+  import type { IconName } from './icon/icons';
+
   export type SelectOption = {
     value: string;
     label: string;
     color?: string;
+    /** Leading icon, and a class that colours it. */
+    icon?: IconName;
+    iconClass?: string;
     disabled?: boolean;
   };
 </script>
@@ -77,6 +82,7 @@
         {#if selected?.color}
           <span class="size-2 shrink-0 rounded-full" style="background-color: {selected.color}"></span>
         {/if}
+        {#if selected?.icon}<Icon name={selected.icon} class={selected.iconClass} />{/if}
         <span class="truncate {selected ? '' : 'text-ink-muted'}">{selected?.label ?? placeholderText}</span>
       </span>
       <Icon name="chevron-down" class="text-ink-muted" />
@@ -96,6 +102,7 @@
                 {#if item.color}
                   <span class="size-2 shrink-0 rounded-full" style="background-color: {item.color}"></span>
                 {/if}
+                {#if item.icon}<Icon name={item.icon} class={item.iconClass} />{/if}
                 <span class="truncate">{item.label}</span>
               </span>
               {#if item.value === value}<Icon name="check" class="text-accent" />{/if}

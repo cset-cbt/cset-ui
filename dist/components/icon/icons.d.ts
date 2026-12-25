@@ -15,6 +15,10 @@ export declare const ICON_PATHS: {
     readonly close: "M18 6 6 18M6 6l12 12";
     readonly alert: "M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z";
     readonly info: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM12 16v-4M12 8h.01";
+    readonly 'status-todo': "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM12 12h.01";
+    readonly 'status-doing': "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM12 7.5a4.5 4.5 0 0 1 0 9";
+    readonly 'status-review': "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM12 7.5A4.5 4.5 0 1 1 7.5 12";
+    readonly 'status-done': "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM8 12l2.7 2.7L16 9.4";
     readonly 'chevron-down': "m6 9 6 6 6-6";
     readonly 'chevron-left': "m15 18-6-6 6-6";
     readonly 'chevron-right': "m9 18 6-6-6-6";

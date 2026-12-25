@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here (Keep a Changelog format).
 
+## 0.13.0
+
+- Added: `DropdownMenu` items take `icon`, `iconClass`, `checked`, `href`, `external` and `download`.
+- Added: `Select` options take `icon` and `iconClass`.
+- Added: task state icons `status-todo`, `status-doing`, `status-review` and `status-done`.
+
 ## 0.12.1
 
 - Fixed: the first line of a `Switch` label sat above the centre of the switch.

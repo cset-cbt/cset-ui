@@ -1,7 +1,11 @@
+import type { IconName } from './icon/icons';
 export type SelectOption = {
     value: string;
     label: string;
     color?: string;
+    /** Leading icon, and a class that colours it. */
+    icon?: IconName;
+    iconClass?: string;
     disabled?: boolean;
 };
 import { Select } from 'bits-ui';

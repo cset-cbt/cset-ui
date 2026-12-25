@@ -20,7 +20,7 @@ Not for projects that do not use cset-ui, or for non-Svelte code.
 ## Install
 
 ```bash
-bun add github:cset-cbt/cset-ui#v0.12.1
+bun add github:cset-cbt/cset-ui#v0.13.0
 ```
 
 Pin a release tag, and use the same tag in every app. Peers: `svelte` 5, `@sveltejs/kit` 2 (needed by `VersionBadge` and by `ConfirmDialog` form mode), and `tailwindcss` 4 with `@tailwindcss/vite`.
@@ -70,6 +70,7 @@ After install, this guide is at `node_modules/cset-ui/skills/cset-ui/`.
 - Svelte 5 only: `$props`, `$state`, `$derived`, `$effect`, `{#snippet}` and `{@render}`; handlers are `onclick`, `onsubmit`. Never `export let`, `$$props`, `on:click`, `<slot>` or `svelte:fragment`.
 - `Button` renders `type="button"` by default. Use `type="submit"` only to submit a form. `loading` disables the button and shows a spinner; use it while the action is in flight.
 - Write button labels in sentence case; the style capitalises them. When a button shows data (a person's name, a title, a tag), add `font-sans tracking-normal normal-case`.
+- Menu items (`DropdownMenu`) can carry `icon`, `checked` and `href`; use `href` for links instead of navigating in `onSelect`.
 - Validation text goes in the `error` prop, help text in `hint`. Never write error markup by hand.
 - Dialogs close through `bind:open`. Set `dismissible={false}` while the user has typed something that a stray click would lose.
 - Mount `Toaster` once per app. `toast` calls do nothing visible without it.
