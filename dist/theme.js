@@ -1,5 +1,5 @@
 const STORAGE_KEY = 'cset-theme';
-/** Stored choice, otherwise light: the club default regardless of the OS setting. */
+/** Stored choice, otherwise the device setting. Apps mirror this in their app.html boot script. */
 export function readTheme() {
     try {
         const stored = localStorage.getItem(STORAGE_KEY);
@@ -9,7 +9,7 @@ export function readTheme() {
     catch {
         // localStorage unavailable (e.g. Safari private mode): fall through.
     }
-    return 'light';
+    return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 export function applyTheme(theme) {
     document.documentElement.dataset.theme = theme;

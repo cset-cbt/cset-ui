@@ -48,7 +48,7 @@
           <DropdownMenu.Item
             disabled={item.disabled}
             onSelect={item.onSelect}
-            class="flex cursor-pointer items-center justify-between gap-6 rounded-lg px-2.5 py-2 text-sm outline-none select-none data-[disabled]:opacity-45 data-[highlighted]:bg-surface-muted {item.danger
+            class="flex cursor-pointer items-center justify-between gap-6 rounded-md px-2 py-1.5 text-sm pointer-coarse:py-2.5 outline-none select-none data-[disabled]:opacity-45 data-[highlighted]:bg-surface-muted {item.danger
               ? 'text-danger'
               : 'text-ink'}"
           >

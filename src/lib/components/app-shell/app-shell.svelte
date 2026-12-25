@@ -59,7 +59,7 @@
 {#snippet sidebar(close: () => void)}
   <button
     type="button"
-    class="mb-4 flex h-9 w-full cursor-pointer items-center gap-2 rounded-lg border border-border bg-surface-muted/60 px-3 text-[0.8125rem] text-ink-muted hover:border-border-strong hover:text-ink"
+    class="mb-3 flex h-7 w-full cursor-pointer items-center gap-2 rounded-md border border-border px-2 text-sm text-ink-muted hover:border-border-strong hover:text-ink pointer-coarse:h-10"
     onclick={() => {
       close();
       paletteOpen = true;
@@ -77,13 +77,13 @@
       <a href={user.href ?? '#'} class="flex min-w-0 flex-1 items-center gap-3 rounded-lg no-underline">
         <Avatar name={user.name} src={user.avatarUrl} size="sm" />
         <span class="min-w-0">
-          <span class="block truncate text-[0.8125rem] font-semibold text-ink">{user.name}</span>
+          <span class="block truncate text-sm font-medium text-ink">{user.name}</span>
           {#if user.detail}<span class="block truncate text-xs text-ink-muted">{user.detail}</span>{/if}
         </span>
       </a>
       {#if logoutAction}
         <form method="post" action={logoutAction}>
-          <button type="submit" class="grid size-8 cursor-pointer place-items-center rounded-lg text-ink-muted hover:bg-surface-muted hover:text-danger" aria-label={labels.logout} title={labels.logout}>
+          <button type="submit" class="grid size-8 cursor-pointer place-items-center rounded-md text-ink-muted hover:bg-ink/[0.05] hover:text-danger" aria-label={labels.logout} title={labels.logout}>
             <Icon name="logout" />
           </button>
         </form>
@@ -92,38 +92,41 @@
   {/if}
 {/snippet}
 
-<div class="min-h-dvh lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
-  <aside class="sticky top-0 hidden h-dvh flex-col border-r border-border bg-surface px-3 pt-4 pb-3 lg:flex">
-    <a href="/" class="mb-4 flex items-center gap-2.5 px-2 no-underline">
-      <Logo size={1.35} />
-      <span class="border-l border-border-strong pl-2.5 font-mono text-xs text-ink-muted">{product}</span>
+<div class="min-h-dvh lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
+  <aside class="sticky top-0 hidden h-dvh flex-col px-2 pt-3 pb-2 lg:flex">
+    <a href="/" class="mb-3 flex items-center gap-2 px-2 no-underline">
+      <Logo size={1.1} />
+      <span class="border-l border-border-strong pl-2 text-xs text-ink-muted">{product}</span>
     </a>
     {@render sidebar(() => {})}
   </aside>
 
-  <div class="flex min-w-0 flex-col">
-    <header class="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-border bg-bg/85 px-4 backdrop-blur-md sm:px-6 lg:px-8">
-      <button type="button" class="grid size-9 cursor-pointer place-items-center rounded-lg border border-border bg-surface lg:hidden" onclick={() => (menuOpen = true)} aria-label={labels.menu}>
-        <Icon name="menu" />
-      </button>
-      <a href="/" class="no-underline lg:hidden" aria-label={product}><Logo size={1.15} /></a>
-      <p class="hidden min-w-0 items-center gap-1.5 text-[0.8125rem] text-ink-muted sm:flex">
-        {#if current}
-          <span class="truncate">{current.group}</span>
-          <Icon name="chevron-right" size={0.875} class="opacity-50" />
-          <span class="truncate font-medium text-ink">{current.label}</span>
-        {/if}
-      </p>
-      <div class="ml-auto flex items-center gap-2">{@render actions?.()}</div>
-    </header>
+  <!-- On wide screens the content sits in an inset panel beside the navigation. -->
+  <div class="flex min-w-0 flex-col lg:py-2 lg:pr-2">
+    <div class="flex min-h-dvh flex-1 flex-col bg-surface lg:min-h-[calc(100dvh-1rem)] lg:rounded-xl lg:border lg:border-border">
+      <header class="sticky top-0 z-30 flex h-12 items-center gap-3 border-b border-border bg-surface/90 px-3 backdrop-blur-md sm:px-4 lg:rounded-t-xl lg:px-5">
+        <button type="button" class="grid size-9 cursor-pointer place-items-center rounded-md hover:bg-surface-muted lg:hidden" onclick={() => (menuOpen = true)} aria-label={labels.menu}>
+          <Icon name="menu" />
+        </button>
+        <a href="/" class="no-underline lg:hidden" aria-label={product}><Logo size={1.1} /></a>
+        <p class="hidden min-w-0 items-center gap-1.5 text-sm text-ink-muted sm:flex">
+          {#if current}
+            <span class="truncate">{current.group}</span>
+            <Icon name="chevron-right" size={0.875} class="opacity-50" />
+            <span class="truncate font-medium text-ink">{current.label}</span>
+          {/if}
+        </p>
+        <div class="ml-auto flex items-center gap-1.5">{@render actions?.()}</div>
+      </header>
 
-    <main id="content" class="min-w-0 flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-      {#key pathname}
-        <div class="mx-auto w-full max-w-[90rem]" in:fly={{ y: 8, duration: motionMs(220), easing: cubicOut }}>
-          {@render children()}
-        </div>
-      {/key}
-    </main>
+      <main id="content" class="min-w-0 flex-1 px-4 py-5 lg:px-6">
+        {#key pathname}
+          <div class="mx-auto w-full max-w-[90rem]" in:fly={{ y: 6, duration: motionMs(180), easing: cubicOut }}>
+            {@render children()}
+          </div>
+        {/key}
+      </main>
+    </div>
   </div>
 </div>
 

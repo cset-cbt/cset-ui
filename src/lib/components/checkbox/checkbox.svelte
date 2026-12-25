@@ -39,7 +39,7 @@
       bind:checked
       {disabled}
       onCheckedChange={(next) => onCheckedChange?.(next)}
-      class="grid size-[1.125rem] shrink-0 cursor-pointer place-items-center rounded-[0.3125rem] border border-border-strong bg-surface text-on-accent-solid data-[state=checked]:border-accent-solid data-[state=checked]:bg-accent-solid disabled:cursor-not-allowed"
+      class="grid size-4 shrink-0 cursor-pointer place-items-center rounded-[0.25rem] border border-border-strong bg-surface text-on-accent-solid data-[state=checked]:border-accent-solid data-[state=checked]:bg-accent-solid disabled:cursor-not-allowed"
     >
       {#if checked}<Icon name="check" size={0.75} />{/if}
     </Checkbox.Root>

@@ -52,13 +52,10 @@
 
   @layer components {
     .badge {
-      border-radius: 0.375rem;
-      color: var(--tone);
-      border-color: color-mix(in srgb, var(--tone) 28%, transparent);
-      background: color-mix(in srgb, var(--tone) 10%, transparent);
-    }
-    .badge--pill {
       border-radius: 999px;
+      color: var(--tone);
+      border-color: var(--ui-border-strong);
+      background: transparent;
     }
     .badge--outline {
       background: transparent;

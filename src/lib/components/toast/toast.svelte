@@ -28,7 +28,7 @@
   <Icon name={looks[toast.type].icon} size={1.125} class="mt-0.5 {looks[toast.type].tone}" />
   <div class="min-w-0 flex-1">
     <p class="text-sm font-medium text-ink">{toast.title}</p>
-    {#if toast.description}<p class="mt-0.5 text-[0.8125rem] leading-relaxed text-ink-muted">{toast.description}</p>{/if}
+    {#if toast.description}<p class="mt-0.5 text-sm text-ink-muted">{toast.description}</p>{/if}
     {#if toast.action}
       <button
         type="button"

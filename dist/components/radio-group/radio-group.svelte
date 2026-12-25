@@ -49,7 +49,7 @@
 >
   {#each items as item (item.value)}
     <label
-      class="flex cursor-pointer items-start gap-3 rounded-[0.625rem] border p-3 select-none {value === item.value
+      class="flex cursor-pointer items-start gap-3 rounded-lg border p-2.5 select-none {value === item.value
         ? 'border-accent bg-accent/6'
         : 'border-border bg-surface hover:border-border-strong'} {item.disabled ? 'cursor-not-allowed opacity-50' : ''}"
     >

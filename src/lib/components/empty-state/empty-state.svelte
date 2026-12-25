@@ -12,9 +12,9 @@
   }: { title: string; description?: string; icon?: IconName; class?: string; children?: Snippet } = $props();
 </script>
 
-<div class="flex flex-col items-center justify-center rounded-[0.875rem] border border-dashed border-border-strong px-6 py-12 text-center {className}">
-  <span class="grid size-11 place-items-center rounded-xl bg-accent/10 text-accent"><Icon name={icon} size={1.25} /></span>
-  <p class="mt-3 text-sm font-semibold text-ink">{title}</p>
-  {#if description}<p class="mt-1 max-w-sm text-[0.8125rem] leading-relaxed text-ink-muted">{description}</p>{/if}
-  {#if children}<div class="mt-4 flex flex-wrap justify-center gap-2">{@render children()}</div>{/if}
+<div class="flex flex-col items-center justify-center px-4 py-8 text-center {className}">
+  <Icon name={icon} size={1.125} class="text-ink-muted" />
+  <p class="mt-2 text-sm font-medium text-ink">{title}</p>
+  {#if description}<p class="mt-1 max-w-sm text-sm text-pretty text-ink-muted">{description}</p>{/if}
+  {#if children}<div class="mt-3 flex flex-wrap justify-center gap-2">{@render children()}</div>{/if}
 </div>

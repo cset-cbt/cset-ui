@@ -13,11 +13,11 @@
 </script>
 
 <svelte:element this={href ? 'a' : 'div'} {href} class="surface-card block p-4 no-underline {href ? 'surface-card--interactive' : ''} {className}">
-  <span class="flex items-center justify-between gap-2 text-[0.8125rem] font-medium text-ink-muted">
+  <span class="flex items-center justify-between gap-2 text-xs font-medium text-ink-muted">
     {label}
-    {#if icon}<Icon name={icon} class="text-accent" />{/if}
+    {#if icon}<Icon name={icon} />{/if}
   </span>
   <!-- Mono digits for counts; words stay in the UI face, which covers Vietnamese. -->
-  <span class="mt-2 block text-2xl font-semibold text-ink {typeof value === 'number' ? 'font-mono tabular-nums' : ''}">{value}</span>
+  <span class="mt-1 block text-xl font-semibold text-ink {typeof value === 'number' ? 'font-mono tabular-nums' : ''}">{value}</span>
   {#if detail}<span class="mt-0.5 block text-xs text-ink-muted">{detail}</span>{/if}
 </svelte:element>

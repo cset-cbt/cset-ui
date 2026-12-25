@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here (Keep a Changelog format).
 
+## 0.9.0
+
+- Changed: new neutral visual language. Near-black dark theme and plain light theme without the navy tint, the body glow or card shadows; pill buttons, tabs and badges; hairline cards; compact menus, tables and dialogs; `AppShell` puts the content in an inset panel with a quiet sidebar.
+- Changed: `--control-sm/md/lg` are now 28/32/40px with a mouse and 36/40/46px on touch screens.
+- Changed: `<body data-density="compact">` switches `text-sm` to 13px. Internal apps opt in; public pages keep the reading sizes.
+- Changed: without a stored choice `readTheme()` follows the device setting. Apps must mirror this in their `app.html` boot script.
+- Changed: `EmptyState` is a plain centred block without a dashed box or icon tile.
+- Added: icons for task status and priority, attachments, files, uploads and storage.
+
 ## 0.8.0
 
 - Changed: inside `AppShell`, `PageHeader` renders a compact title (`text-xl`) and a plain eyebrow. Public pages keep the large header.

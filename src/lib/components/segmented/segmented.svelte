@@ -20,10 +20,10 @@
     value = next;
     onValueChange?.(next);
   }
-  const item = 'inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-sm font-medium whitespace-nowrap no-underline';
+  const item = 'inline-flex h-(--control-sm) shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-sm font-medium whitespace-nowrap no-underline';
 </script>
 
-<div class="inline-flex max-w-full gap-0.5 overflow-x-auto rounded-[0.625rem] bg-surface-muted p-0.5 {className}" role="group" aria-label={label}>
+<div class="inline-flex max-w-full gap-1 overflow-x-auto {className}" role="group" aria-label={label}>
   {#each items as entry (entry.value)}
     {@const active = entry.value === value}
     <svelte:element
@@ -33,7 +33,7 @@
       role={entry.href ? undefined : 'button'}
       aria-current={entry.href && active ? 'page' : undefined}
       aria-pressed={entry.href ? undefined : active}
-      class="{item} {active ? 'bg-surface text-ink shadow-card' : 'text-ink-muted hover:text-ink'}"
+      class="{item} {active ? 'border-border-strong bg-surface-muted text-ink' : 'border-transparent text-ink-muted hover:bg-surface-muted hover:text-ink'}"
       onclick={() => select(entry.value)}
     >
       {entry.label}

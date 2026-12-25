@@ -125,7 +125,7 @@
                 id={optionId(index)}
                 tabindex="-1"
                 aria-selected={index === cursor}
-                class="flex w-full cursor-pointer items-center justify-between gap-4 rounded-lg px-2.5 py-2 text-left text-sm {index === cursor ? 'bg-accent/10 text-accent' : 'text-ink'}"
+                class="flex w-full cursor-pointer items-center justify-between gap-4 rounded-md px-2.5 py-1.5 text-left text-sm {index === cursor ? 'bg-surface-muted text-ink' : 'text-ink'}"
                 onpointermove={() => (cursor = index)}
                 onmousedown={(event) => event.preventDefault()}
                 onclick={() => run(item)}
@@ -146,7 +146,7 @@
 <style>
   .command-input {
     flex: 1;
-    min-height: 3rem !important;
+    min-height: 2.75rem !important;
     border: 0 !important;
     background: transparent !important;
     box-shadow: none !important;

@@ -24,19 +24,18 @@
       width: 100%;
       border-collapse: collapse;
       text-align: left;
-      font-size: 0.875rem;
+      font-size: var(--text-sm);
     }
     .cset-table :global(th) {
-      padding: 0.75rem 1rem;
+      padding: 0.5rem 0.75rem;
       font-size: 0.75rem;
       font-weight: 500;
       color: var(--ui-ink-muted);
-      background: var(--ui-surface-muted);
       border-bottom: 1px solid var(--ui-border);
       white-space: nowrap;
     }
     .cset-table :global(td) {
-      padding: 0.75rem 1rem;
+      padding: 0.5rem 0.75rem;
       border-bottom: 1px solid var(--ui-border);
       vertical-align: middle;
     }
@@ -47,7 +46,7 @@
       background: color-mix(in srgb, var(--ui-surface-muted) 45%, transparent);
     }
     .is-hoverable :global(tbody tr:hover) {
-      background: color-mix(in srgb, var(--ui-accent) 5%, transparent);
+      background: color-mix(in srgb, var(--ui-ink) 3%, transparent);
     }
     /* Phones: each row becomes a labelled card. Cells need data-label="Column name". */
     @media (max-width: 39.99rem) {

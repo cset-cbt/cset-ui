@@ -36,7 +36,7 @@
     page = next;
     onPageChange?.(next);
   }
-  const step = 'grid h-8 min-w-8 cursor-pointer place-items-center rounded-lg border border-border bg-surface px-2 hover:border-accent disabled:pointer-events-none disabled:opacity-40';
+  const step = 'grid h-(--control-sm) min-w-(--control-sm) cursor-pointer place-items-center rounded-full border border-transparent px-2 hover:bg-surface-muted disabled:pointer-events-none disabled:opacity-40';
 </script>
 
 <nav aria-label={label ?? text.pagination} class="flex flex-wrap items-center justify-between gap-3 text-[0.8125rem] select-none {className}">
@@ -49,7 +49,7 @@
       {:else}
         <button
           type="button"
-          class="{step} {entry === page ? '!border-accent-solid !bg-accent-solid font-semibold text-on-accent-solid' : ''}"
+          class="{step} {entry === page ? '!border-border-strong bg-surface-muted font-semibold text-ink' : ''}"
           onclick={() => setPage(entry)}
           aria-current={entry === page ? 'page' : undefined}
         >

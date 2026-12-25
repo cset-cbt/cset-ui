@@ -26,18 +26,18 @@
   }: Props = $props();
 
   const variants = {
-    primary: 'bg-accent-solid text-on-accent-solid border-transparent shadow-card hover:brightness-110',
-    secondary: 'bg-surface text-ink border-border-strong hover:border-accent hover:text-accent',
+    primary: 'bg-accent-solid text-on-accent-solid border-transparent hover:brightness-110',
+    secondary: 'bg-surface text-ink border-border-strong hover:bg-surface-muted',
     ghost: 'bg-transparent text-ink-muted border-transparent hover:bg-surface-muted hover:text-ink',
-    danger: 'bg-danger-solid text-on-danger-solid border-transparent hover:brightness-115'
+    danger: 'bg-danger/12 text-danger border-transparent hover:bg-danger/20'
   };
   const sizes = {
-    sm: 'h-8 px-3 text-[0.8125rem] rounded-lg',
-    md: 'h-10 px-4 text-sm rounded-[0.625rem]',
-    lg: 'h-[2.875rem] px-5 text-[0.9375rem] rounded-xl'
+    sm: 'h-(--control-sm) px-2.5 text-xs',
+    md: 'h-(--control-md) px-3 text-sm',
+    lg: 'h-(--control-lg) px-4 text-sm'
   };
   const classes = $derived(
-    `inline-flex shrink-0 items-center justify-center gap-2 border font-medium whitespace-nowrap select-none cursor-pointer motion-safe:active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 ${variants[variant]} ${sizes[size]} ${className}`
+    `inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border font-medium whitespace-nowrap select-none cursor-pointer motion-safe:active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 ${variants[variant]} ${sizes[size]} ${className}`
   );
 </script>
 

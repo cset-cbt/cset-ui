@@ -43,7 +43,7 @@
 </script>
 
 <header class="sticky top-0 z-40 border-b border-border bg-bg/85 backdrop-blur-md">
-  <div class="mx-auto flex h-16 w-full max-w-[90rem] items-center gap-4 px-4 sm:px-6 lg:px-8">
+  <div class="mx-auto flex h-14 w-full max-w-[90rem] items-center gap-4 px-4 sm:px-6 lg:px-8">
     <a href={homeHref} class="flex shrink-0 items-center gap-2.5 no-underline" aria-label={product || 'CSET'}>
       <Logo size={1.35} />
       {#if product}<span class="border-l border-border-strong pl-2.5 font-mono text-xs text-ink-muted">{product}</span>{/if}
@@ -102,7 +102,6 @@
       height: 0.125rem;
       border-radius: 999px;
       background: var(--ui-accent);
-      box-shadow: 0 0 0.875rem var(--ui-accent);
       transition:
         transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
         width 420ms cubic-bezier(0.22, 1, 0.36, 1);

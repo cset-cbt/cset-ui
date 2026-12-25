@@ -12,7 +12,7 @@
       ? `rounded-full ${width ? '' : 'w-10'} ${height ? '' : 'h-10'}`
       : variant === 'text'
         ? `rounded-md h-4 ${width ? '' : 'w-full'}`
-        : `rounded-xl ${width ? '' : 'w-full'} ${height ? '' : 'h-24'}`
+        : `rounded-lg ${width ? '' : 'w-full'} ${height ? '' : 'h-24'}`
   );
   const dimensions = $derived(`${width ? `width: ${width};` : ''}${height ? `height: ${height};` : ''}`);
 </script>

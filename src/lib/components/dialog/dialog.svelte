@@ -66,7 +66,7 @@
           {#if title || description || header}
             <div class="min-w-0">
               {#if title}
-                <Dialog.Title class="text-lg font-semibold tracking-tight text-ink sm:text-xl">{title}</Dialog.Title>
+                <Dialog.Title class="text-base font-semibold tracking-tight text-ink">{title}</Dialog.Title>
               {/if}
               {#if description}
                 <Dialog.Description class="mt-1 text-sm leading-relaxed text-ink-muted">{description}</Dialog.Description>
