@@ -20,7 +20,7 @@ Not for projects that do not use cset-ui, or for non-Svelte code.
 ## Install
 
 ```bash
-bun add github:cset-cbt/cset-ui#v0.13.1
+bun add github:cset-cbt/cset-ui#v0.13.2
 ```
 
 Pin a release tag, and use the same tag in every app. Peers: `svelte` 5, `@sveltejs/kit` 2 (needed by `VersionBadge` and by `ConfirmDialog` form mode), and `tailwindcss` 4 with `@tailwindcss/vite`.

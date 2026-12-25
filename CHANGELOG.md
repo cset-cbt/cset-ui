@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here (Keep a Changelog format).
 
+## 0.13.2
+
+The v0.13.1 tag missed the built files of the `ConfirmDialog` fix; use v0.13.2.
+
+- Fixed: `ConfirmDialog` without body content no longer leaves a blank band above its buttons.
+
 ## 0.13.1
 
 - Changed: the task state icons are a dashed ring, a pie that fills and a tick.
