@@ -13,11 +13,6 @@ function addToast(type, title, opts = {}) {
         createdAt: Date.now()
     };
     toasts.update((current) => [item, ...current.slice(0, 4)]);
-    if (type !== 'loading' && duration > 0) {
-        setTimeout(() => {
-            dismissToast(id);
-        }, duration);
-    }
     return id;
 }
 export function dismissToast(id) {

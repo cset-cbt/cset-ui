@@ -14,7 +14,7 @@
 
 <p
   bind:this={element}
-  class="flex items-start gap-2 rounded-lg border px-3 py-2 text-sm {variant === 'error'
+  class="flex items-start gap-2 rounded-control border px-3 py-2 text-sm {variant === 'error'
     ? 'border-danger/30 bg-danger/8 text-danger'
     : 'border-success/30 bg-success/8 text-success'}"
   role={variant === 'error' ? 'alert' : 'status'}

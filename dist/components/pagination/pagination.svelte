@@ -36,7 +36,7 @@
     page = next;
     onPageChange?.(next);
   }
-  const step = 'grid h-(--control-sm) min-w-(--control-sm) cursor-pointer place-items-center rounded-full border border-transparent px-2 hover:bg-surface-muted disabled:pointer-events-none disabled:opacity-40';
+  const step = 'grid h-(--control-sm) min-w-(--control-sm) cursor-pointer place-items-center rounded-control border border-transparent px-2 hover:bg-surface-muted disabled:pointer-events-none disabled:opacity-40';
 </script>
 
 <nav aria-label={label ?? text.pagination} class="flex flex-wrap items-center justify-between gap-3 text-[0.8125rem] select-none {className}">

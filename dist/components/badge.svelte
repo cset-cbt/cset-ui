@@ -52,7 +52,7 @@
 
   @layer components {
     .badge {
-      border-radius: 999px;
+      border-radius: var(--ui-radius-chip);
       color: var(--tone);
       border-color: var(--ui-border-strong);
       background: transparent;

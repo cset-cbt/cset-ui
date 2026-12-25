@@ -20,7 +20,7 @@
     value = next;
     onValueChange?.(next);
   }
-  const item = 'inline-flex h-(--control-sm) shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-sm font-medium whitespace-nowrap no-underline';
+  const item = 'inline-flex h-(--control-sm) shrink-0 cursor-pointer items-center gap-1.5 rounded-control border px-3 text-sm font-medium whitespace-nowrap no-underline';
 </script>
 
 <div class="inline-flex max-w-full gap-1 overflow-x-auto {className}" role="group" aria-label={label}>

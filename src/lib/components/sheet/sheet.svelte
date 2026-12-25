@@ -43,7 +43,7 @@
 
 {#snippet closeButton()}
   <Dialog.Close
-    class="ml-auto grid size-8 shrink-0 cursor-pointer place-items-center rounded-lg text-ink-muted hover:bg-surface-muted hover:text-ink"
+    class="ml-auto grid size-8 shrink-0 cursor-pointer place-items-center rounded-control text-ink-muted hover:bg-surface-muted hover:text-ink"
     aria-label={closeLabel ?? text.close}
   >
     <Icon name="close" />

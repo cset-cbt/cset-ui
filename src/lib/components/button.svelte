@@ -37,7 +37,7 @@
     lg: 'h-(--control-lg) px-4 text-sm'
   };
   const classes = $derived(
-    `inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border font-medium whitespace-nowrap select-none cursor-pointer motion-safe:active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 ${variants[variant]} ${sizes[size]} ${className}`
+    `inline-flex shrink-0 items-center justify-center gap-1.5 rounded-control border font-medium whitespace-nowrap select-none cursor-pointer motion-safe:active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 ${variants[variant]} ${sizes[size]} ${className}`
   );
 </script>
 

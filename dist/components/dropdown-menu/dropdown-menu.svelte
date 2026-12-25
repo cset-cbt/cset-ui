@@ -35,7 +35,7 @@
 </script>
 
 <DropdownMenu.Root bind:open>
-  <DropdownMenu.Trigger class="cursor-pointer rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-accent">
+  <DropdownMenu.Trigger class="cursor-pointer rounded-control outline-none focus-visible:ring-2 focus-visible:ring-accent">
     {@render trigger?.()}
   </DropdownMenu.Trigger>
 

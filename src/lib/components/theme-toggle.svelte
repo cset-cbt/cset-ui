@@ -31,7 +31,7 @@
       width: var(--control-sm);
       height: var(--control-sm);
       border: 1px solid var(--ui-border);
-      border-radius: 0.5rem;
+      border-radius: var(--ui-radius-control);
       background: var(--ui-surface);
       color: var(--ui-ink-muted);
       cursor: pointer;

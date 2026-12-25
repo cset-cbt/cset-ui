@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here (Keep a Changelog format).
 
+## 0.10.0
+
+- Changed: one squarer corner scale (`--ui-radius-chip` 4px, `--ui-radius-control` 6px, `--ui-radius-menu` 8px, `--ui-radius-panel` 10px, also as `rounded-chip|control|menu|panel`). Buttons, tabs, segmented controls, pagination, inputs and badges are no longer pills.
+- Changed: `Dialog` has a tighter header, a tinted footer and, below 40rem, opens as a bottom sheet with full-width footer buttons.
+- Changed: `Toast` is compact, with a solid icon for success and failure, a bordered action button and no countdown bar. Pointing at or focusing a toast holds its timer; the newest toast sits nearest the screen edge and the stack animates.
+
 ## 0.9.0
 
 - Changed: new neutral visual language. Near-black dark theme and plain light theme without the navy tint, the body glow or card shadows; pill buttons, tabs and badges; hairline cards; compact menus, tables and dialogs; `AppShell` puts the content in an inset panel with a quiet sidebar.

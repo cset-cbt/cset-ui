@@ -103,7 +103,7 @@
 
   <!-- On wide screens the content sits in an inset panel beside the navigation. -->
   <div class="flex min-w-0 flex-col lg:py-2 lg:pr-2">
-    <div class="flex min-h-dvh flex-1 flex-col bg-surface lg:min-h-[calc(100dvh-1rem)] lg:rounded-xl lg:border lg:border-border">
+    <div class="flex min-h-dvh flex-1 flex-col bg-surface lg:min-h-[calc(100dvh-1rem)] lg:rounded-panel lg:border lg:border-border">
       <header class="sticky top-0 z-30 flex h-12 items-center gap-3 border-b border-border bg-surface/90 px-3 backdrop-blur-md sm:px-4 lg:rounded-t-xl lg:px-5">
         <button type="button" class="grid size-9 cursor-pointer place-items-center rounded-md hover:bg-surface-muted lg:hidden" onclick={() => (menuOpen = true)} aria-label={labels.menu}>
           <Icon name="menu" />

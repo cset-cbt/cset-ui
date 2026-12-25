@@ -34,7 +34,7 @@
       height: var(--control-sm);
       padding: 0.1875rem;
       border: 1px solid var(--ui-border);
-      border-radius: 0.5rem;
+      border-radius: var(--ui-radius-control);
       background: var(--ui-surface);
       user-select: none;
     }
@@ -44,7 +44,7 @@
       bottom: 0.1875rem;
       left: 0.1875rem;
       width: calc(50% - 0.1875rem);
-      border-radius: 0.3125rem;
+      border-radius: 0.1875rem;
       background: var(--ui-surface-muted);
       transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
     }

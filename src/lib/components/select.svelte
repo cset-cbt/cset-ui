@@ -90,7 +90,7 @@
               value={item.value}
               label={item.label}
               disabled={item.disabled}
-              class="flex cursor-pointer items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-sm text-ink outline-none select-none data-[disabled]:opacity-45 data-[highlighted]:bg-surface-muted data-[selected]:text-accent"
+              class="flex cursor-pointer items-center justify-between gap-3 rounded-control px-2.5 py-2 text-sm text-ink outline-none select-none data-[disabled]:opacity-45 data-[highlighted]:bg-surface-muted data-[selected]:text-accent"
             >
               <span class="flex min-w-0 items-center gap-2">
                 {#if item.color}

@@ -54,7 +54,7 @@
         <a
           href={item.href}
           aria-current={item.href === current ? 'page' : undefined}
-          class="flex h-9 items-center rounded-lg px-3 text-sm font-medium whitespace-nowrap no-underline {item.href === current
+          class="flex h-9 items-center rounded-control px-3 text-sm font-medium whitespace-nowrap no-underline {item.href === current
             ? 'text-ink'
             : 'text-ink-muted hover:bg-surface-muted/70 hover:text-ink'}"
         >
@@ -68,7 +68,7 @@
 
     <div class="ml-auto flex shrink-0 items-center gap-2">
       {@render actions?.()}
-      <button type="button" class="grid size-8 cursor-pointer place-items-center rounded-lg border border-border bg-surface lg:hidden" onclick={() => (menuOpen = !menuOpen)} aria-label={menuLabel} aria-expanded={menuOpen}>
+      <button type="button" class="grid size-8 cursor-pointer place-items-center rounded-control border border-border bg-surface lg:hidden" onclick={() => (menuOpen = !menuOpen)} aria-label={menuLabel} aria-expanded={menuOpen}>
         <Icon name={menuOpen ? 'close' : 'menu'} />
       </button>
     </div>
@@ -81,7 +81,7 @@
           href={item.href}
           onclick={() => (menuOpen = false)}
           aria-current={item.href === current ? 'page' : undefined}
-          class="rounded-lg px-3 py-2.5 text-sm font-medium no-underline {item.href === current ? 'bg-accent/10 text-accent' : 'text-ink'}"
+          class="rounded-control px-3 py-2.5 text-sm font-medium no-underline {item.href === current ? 'bg-accent/10 text-accent' : 'text-ink'}"
         >
           {item.label}
         </a>

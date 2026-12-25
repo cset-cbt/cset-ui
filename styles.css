@@ -43,6 +43,12 @@
   --control-sm: 1.75rem;
   --control-md: 2rem;
   --control-lg: 2.5rem;
+
+  /* One corner scale: square-ish, never pills. Apps may override these. */
+  --ui-radius-chip: 0.25rem;
+  --ui-radius-control: 0.375rem;
+  --ui-radius-menu: 0.5rem;
+  --ui-radius-panel: 0.625rem;
 }
 
 @media (pointer: coarse) {
@@ -123,6 +129,10 @@
   --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
   --shadow-card: var(--ui-shadow);
   --shadow-float: var(--ui-shadow-lg);
+  --radius-chip: var(--ui-radius-chip);
+  --radius-control: var(--ui-radius-control);
+  --radius-menu: var(--ui-radius-menu);
+  --radius-panel: var(--ui-radius-panel);
 }
 
 /* dark: follows the data-theme switch, not the OS setting. */
@@ -172,7 +182,7 @@
     background: var(--ui-surface);
     color: var(--ui-ink);
     border: 1px solid var(--ui-border-strong);
-    border-radius: 0.5rem;
+    border-radius: var(--ui-radius-control);
     min-height: var(--control-md);
     padding: 0.25rem 0.625rem;
     font-size: var(--text-sm);
@@ -260,7 +270,7 @@
     gap: 0.35rem;
     padding: 0.125rem 0.5rem;
     border: 1px solid var(--ui-border-strong);
-    border-radius: 999px;
+    border-radius: var(--ui-radius-chip);
     color: var(--ui-ink-muted);
     font-size: 0.75rem;
     font-weight: 500;
@@ -295,7 +305,7 @@
     gap: 1px;
     background: var(--ui-border);
     border: 1px solid var(--ui-border);
-    border-radius: 0.75rem;
+    border-radius: var(--ui-radius-panel);
     overflow: hidden;
   }
 
@@ -305,7 +315,7 @@
   .surface-card {
     background: var(--ui-surface);
     border: 1px solid var(--ui-border);
-    border-radius: 0.875rem;
+    border-radius: var(--ui-radius-panel);
     box-shadow: var(--ui-shadow);
   }
   .surface-card--interactive {
@@ -320,7 +330,7 @@
   .terminal-box {
     background: #0b0922;
     border: 1px solid color-mix(in srgb, var(--brand-pcb) 45%, transparent);
-    border-radius: 0.75rem;
+    border-radius: var(--ui-radius-panel);
   }
 
   .tab-nav-link {
@@ -330,7 +340,7 @@
     height: var(--control-sm);
     padding-inline: 0.75rem;
     border: 1px solid transparent;
-    border-radius: 999px;
+    border-radius: var(--ui-radius-control);
     font-size: var(--text-sm);
     font-weight: 500;
     color: var(--ui-ink-muted);
@@ -374,7 +384,7 @@
     min-height: var(--control-md);
     padding: 0.25rem 0.625rem;
     border: 1px solid var(--ui-border-strong);
-    border-radius: 0.5rem;
+    border-radius: var(--ui-radius-control);
     background: var(--ui-surface);
     color: var(--ui-ink);
     font-size: var(--text-sm);
@@ -402,7 +412,7 @@
   .float-layer {
     background: var(--ui-surface);
     border: 1px solid var(--ui-border);
-    border-radius: 0.625rem;
+    border-radius: var(--ui-radius-menu);
     box-shadow: var(--ui-shadow-lg);
     transform-origin: var(--bits-floating-transform-origin, top center);
   }
@@ -413,7 +423,11 @@
     animation: cset-pop-out 110ms ease-in forwards;
   }
   .overlay-layer {
-    background: rgb(0 0 0 / 0.45);
+    background: rgb(9 9 11 / 0.4);
+    backdrop-filter: blur(0.125rem);
+  }
+  [data-theme='dark'] .overlay-layer {
+    background: rgb(0 0 0 / 0.6);
   }
   /* Floating layers sit one step lighter than the page in the dark theme. */
   [data-theme='dark'] .float-layer,
@@ -431,6 +445,15 @@
   }
   .dialog-panel[data-state='closed'] {
     animation: cset-dialog-out 150ms ease-in forwards;
+  }
+  /* On phones a dialog is a bottom sheet, so it slides instead of scaling. */
+  @media (max-width: 39.99rem) {
+    .dialog-panel[data-state='open'] {
+      animation: cset-slide-bottom 260ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .dialog-panel[data-state='closed'] {
+      animation: cset-slide-bottom 180ms ease-in reverse forwards;
+    }
   }
   .sheet-right[data-state='open'] {
     animation: cset-slide-right 260ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -455,6 +478,13 @@
   }
   .sheet-top[data-state='closed'] {
     animation: cset-slide-bottom 190ms ease-in reverse forwards;
+  }
+
+  .toast-card {
+    background: var(--ui-surface);
+  }
+  [data-theme='dark'] .toast-card {
+    background: #1b1c1f;
   }
 
   /* Theme change: stepped left-to-right wipe (see theme.ts). */
