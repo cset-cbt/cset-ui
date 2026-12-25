@@ -139,10 +139,12 @@
 @layer base {
   /* Internal apps set data-density on <body>; public pages keep Tailwind's reading sizes. */
   :root:has(body[data-density='compact']) {
+    /* Whole line heights: browsers round font metrics, and a fractional line box
+       (13px at 1.45) pushes labels about 1px above the icon beside them. */
     --text-xs: 0.75rem;
-    --text-xs--line-height: 1.4;
+    --text-xs--line-height: 1.125rem;
     --text-sm: 0.8125rem;
-    --text-sm--line-height: 1.45;
+    --text-sm--line-height: 1.1875rem;
   }
 }
 

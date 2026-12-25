@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here (Keep a Changelog format).
 
+## 0.10.1
+
+- Fixed: in compact density labels sat about 1px above the icon beside them; `text-xs` and `text-sm` now use whole line heights.
+
 ## 0.10.0
 
 - Changed: one squarer corner scale (`--ui-radius-chip` 4px, `--ui-radius-control` 6px, `--ui-radius-menu` 8px, `--ui-radius-panel` 10px, also as `rounded-chip|control|menu|panel`). Buttons, tabs, segmented controls, pagination, inputs and badges are no longer pills.
