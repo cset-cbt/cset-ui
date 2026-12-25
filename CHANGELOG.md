@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here (Keep a Changelog format).
 
+## 0.11.2
+
+- Fixed: cards behind the front toast were clipped for a moment while the stack closed.
+
 ## 0.11.1
 
 The v0.11.0 tag shipped these changes with the old version number; use v0.11.1.

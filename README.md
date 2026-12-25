@@ -13,7 +13,7 @@ Live docs: [cset-ui-docs](https://cset-ui-docs.cset-software.workers.dev). LLM i
 The package is installed from the GitHub tag. Use bun.
 
 ```bash
-bun add github:cset-cbt/cset-ui#v0.11.1
+bun add github:cset-cbt/cset-ui#v0.11.2
 ```
 
 ### Peer dependencies
