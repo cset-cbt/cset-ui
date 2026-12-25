@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here (Keep a Changelog format).
 
+## 0.11.1
+
+The v0.11.0 tag shipped these changes with the old version number; use v0.11.1.
+
+- Changed: toasts stack as a short deck with the newest in front. Pointing at or focusing the stack spreads it into a list and holds every countdown; hidden tabs hold them too.
+- Changed: each toast is a translucent card tinted by its status, with a drawn icon inside a countdown ring. A sideways swipe dismisses it.
+- Added: `toast.update(id, type, title, options)` and `toast.promise(work, { loading, success, error })`; the type `ToastPromiseMessages`.
+
 ## 0.10.1
 
 - Fixed: in compact density labels sat about 1px above the icon beside them; `text-xs` and `text-sm` now use whole line heights.
